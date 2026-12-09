@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CalcMyAds calculator widget</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://calcmyads.com/embed.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#111827;background:#fff}
+.w{border:1px solid #e5e7eb;border-radius:12px;padding:16px;background:#f9fafb;max-width:640px}
+h1{font-size:17px;margin:0 0 10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:460px){.g{grid-template-columns:1fr}}
+label{display:block;font-size:12.5px;font-weight:600;margin-bottom:3px}
+input,select{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;background:#fff}
+.r{margin-top:12px;border:1px solid #bfdbfe;background:#fff;border-radius:10px;padding:10px 12px}
+.big{font-size:24px;font-weight:700;color:#1e40af}.sub{font-size:12.5px;color:#4b5563;margin:0}
+.cr{font-size:12px;color:#6b7280;margin:8px 0 0;text-align:right}.cr a{color:#1d4ed8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<h1 id="t">Calculator</h1>
+<div class="g" id="f"></div>
+<div class="r" role="status" aria-live="polite"><div class="big" id="out">&mdash;</div><p class="sub" id="sub">Enter your numbers.</p></div>
+<p class="cr">Calculator by <a id="credit" href="https://calcmyads.com/" target="_blank" rel="noopener">CalcMyAds</a></p>
+</div>
+<script>
+(function(){
+ var C={
+  cpm:{t:'CPM Calculator',p:'cpm-calculator.html',f:[['cost','Campaign cost (USD)','1250'],['imp','Impressions','250000']],
+   run:function(v){if(v.cost!=null&&v.imp)return[usd(v.cost/v.imp*1000)+' CPM',usd(v.cost)+' ÷ '+fmt(v.imp)+' impressions × 1,000']}},
+  roas:{t:'ROAS Calculator',p:'roas-calculator.html',f:[['rev','Revenue from ads (USD)','12000'],['spend','Ad spend (USD)','3000']],
+   run:function(v){if(v.rev!=null&&v.spend)return[(v.rev/v.spend).toFixed(2)+'x ROAS',(v.rev/v.spend*100).toFixed(0)+'% return on ad spend']}},
+  cpc:{t:'CPC Calculator',p:'cpc-calculator.html',f:[['cost','Ad spend (USD)','500'],['clicks','Clicks','800']],
+   run:function(v){if(v.cost!=null&&v.clicks)return[usd(v.cost/v.clicks)+' CPC',usd(v.cost)+' ÷ '+fmt(v.clicks)+' clicks']}},
+  rpm:{t:'YouTube Earnings Calculator',p:'youtube-rpm-calculator.html',f:[['views','Views','250000'],['rpm','RPM (USD)','4']],
+   run:function(v){if(v.views!=null&&v.rpm!=null)return[usd(v.views/1000*v.rpm),fmt(v.views)+' views at '+usd(v.rpm)+' RPM']}},
+  breakeven:{t:'Break-Even ROAS Calculator',p:'break-even-roas-calculator.html',f:[['price','Average order value (USD)','60'],['cost','All costs per order excl. ads (USD)','29']],
+   run:function(v){if(v.price&&v.cost!=null){var m=(v.price-v.cost)/v.price;return m>0?[(1/m).toFixed(2)+'x break-even ROAS','Margin '+(m*100).toFixed(1)+'% · max CPA '+usd(v.price-v.cost)]:['Not profitable','Costs exceed order value']}}}
+ };
+ function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+ function fmt(x){return Math.round(x).toLocaleString('en-US')}
+ var key=(new URLSearchParams(location.search).get('c')||'cpm').toLowerCase();var c=C[key]||C.cpm;
+ document.getElementById('t').textContent=c.t;var cr=document.getElementById('credit');cr.href='https://calcmyads.com/'+c.p;cr.textContent='CalcMyAds';
+ var f=document.getElementById('f');
+ f.innerHTML=c.f.map(function(x){return '<div><label for="'+x[0]+'">'+x[1]+'</label><input id="'+x[0]+'" type="number" inputmode="decimal" min="0" step="any" placeholder="'+x[2]+'"></div>'}).join('');
+ function run(){var v={};c.f.forEach(function(x){var n=parseFloat(document.getElementById(x[0]).value);v[x[0]]=isFinite(n)&&n>=0?n:null});
+  var r=c.run(v);document.getElementById('out').textContent=r?r[0]:'—';document.getElementById('sub').textContent=r?r[1]:'Enter your numbers.'}
+ f.addEventListener('input',run);
+})();
+</script>
+</body>
+</html>

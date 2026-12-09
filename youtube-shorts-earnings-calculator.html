@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube Shorts Earnings Calculator — How Much Do Shorts Pay?</title>
+<meta name="description" content="Estimate YouTube Shorts earnings from views and Shorts RPM. See how the Shorts revenue pool works, typical RPM ranges, and how Shorts compare with long-form income.">
+<link rel="canonical" href="https://calcmyads.com/youtube-shorts-earnings-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTube Shorts Earnings Calculator — How Much Do Shorts Pay?">
+<meta property="og:description" content="Estimate YouTube Shorts earnings from views and Shorts RPM. See how the Shorts revenue pool works, typical RPM ranges, and how Shorts compare with long-form income.">
+<meta property="og:url" content="https://calcmyads.com/youtube-shorts-earnings-calculator.html">
+<meta property="og:site_name" content="CalcMyAds">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
+  --brand:#1d4ed8; --brand-dark:#1e40af; --brand-soft:#eff6ff; --good:#047857;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--brand)}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+nav.main a:hover{color:var(--brand)}
+nav.main a[aria-current="page"]{color:var(--brand)}
+main{padding:28px 0 8px}
+.eyebrow{color:var(--brand);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.3;margin:38px 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 14px;color:var(--muted)}
+p.lead{font-size:18px;color:var(--ink)}
+ul,ol{color:var(--muted);padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+a{color:var(--brand)}
+.answer{border-left:3px solid var(--brand);background:var(--brand-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.answer p{margin:0;color:var(--ink)}
+.calc{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:20px;margin:22px 0}
+.calc h2{margin:0 0 4px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.result{margin-top:16px;border:1px solid #bfdbfe;background:#fff;border-radius:10px;padding:14px 16px}
+.result .big{font-size:30px;font-weight:700;color:var(--brand-dark);line-height:1.15;margin:2px 0 4px}
+.result .sub{font-size:13.5px;color:var(--muted);margin:0}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#9ca3af}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:var(--brand-dark)}
+code{background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formula{background:#111827;color:#f9fafb;border-radius:10px;padding:14px 16px;margin:0 0 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums}
+.faq{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+.faq h3{margin:0 0 6px;font-size:16.5px}
+.faq p{margin:0}
+.note{font-size:13.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;display:block}
+.card:hover{border-color:var(--brand);background:var(--brand-soft)}
+.card b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.card span{color:var(--muted);font-size:13.5px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;background:var(--soft)}
+footer.site p{font-size:13.5px;margin:0 0 8px}
+footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
+footer.site a:hover{color:var(--brand)}
+.footlinks{display:flex;gap:14px;flex-wrap:wrap}
+.skip{position:absolute;left:-9999px}
+
+[hidden]{display:none!important}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 8px}
+.hub-grid .card{padding:16px}
+.hub-hero{padding:18px 0 6px}
+.hub-hero h1{font-size:38px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:0 6px 6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font-size:20px;color:var(--ink)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.byline{font-size:13.5px;color:var(--muted);margin:-4px 0 16px}
+textarea.embed-code{width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #d1d5db;border-radius:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmyads.com/"}, {"@type": "ListItem", "position": 2, "name": "YouTube Shorts Earnings Calculator", "item": "https://calcmyads.com/youtube-shorts-earnings-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "YouTube Shorts Earnings Calculator", "url": "https://calcmyads.com/youtube-shorts-earnings-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "CalcMyAds", "url": "https://calcmyads.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much do YouTube Shorts pay per 1,000 views?", "acceptedAnswer": {"@type": "Answer", "text": "Typically between $0.01 and $0.10 per 1,000 views, depending mostly on where your viewers are and whether your Shorts use licensed music."}}, {"@type": "Question", "name": "How much does 1 million Shorts views pay?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly $10 to $100. Channels with mainly US audiences sit at the higher end; channels with mostly South Asian audiences at the lower end."}}, {"@type": "Question", "name": "Why do Shorts pay less than long videos?", "acceptedAnswer": {"@type": "Answer", "text": "Shorts ads are pooled and shared across all monetizing creators, creators keep 45% rather than 55%, and Shorts ad prices are lower than long-form pre-roll and mid-roll ads."}}, {"@type": "Question", "name": "Can I get monetized with Shorts only?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One route into the ad-revenue tier of the YouTube Partner Program is 1,000 subscribers plus 10 million valid public Shorts views in the last 90 days."}}, {"@type": "Question", "name": "Does music in Shorts reduce earnings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Part of the revenue allocated to Shorts with licensed music goes to music rights holders, so original audio keeps more of your share."}}]}</script>
+<script src="analytics.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/">Calc<span>MyAds</span></a><nav class="main" aria-label="Main"><a href="cpm-calculator.html">CPM</a><a href="cpc-calculator.html">CPC</a><a href="roas-calculator.html">ROAS</a><a href="roi-calculator.html">ROI</a><a href="youtube-rpm-calculator.html">YouTube RPM</a><a href="cpm-benchmarks.html">Benchmarks</a><a href="/">All calculators</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">Creator earnings</p>
+<h1>YouTube Shorts Earnings Calculator</h1>
+<p class="lead">Shorts can rack up millions of views, but they pay very differently from long-form videos. Estimate what your Shorts views are worth and how they compare with a long-form upload.</p>
+<div class="answer"><p><b>Quick answer:</b> most Shorts earn roughly <b>$0.01&ndash;$0.10 per 1,000 views</b>. 1,000,000 Shorts views at a $0.05 RPM is about <b>$50</b>. The same views on long-form videos at a $4 RPM would be about $4,000 &mdash; which is why Shorts work best as a discovery engine for long-form content.</p></div>
+<section class="calc">
+  <h2>Estimate Shorts earnings</h2>
+  <p class="hint" style="margin-bottom:14px">Use your Shorts RPM from YouTube Studio (Analytics &rarr; Revenue, filtered to Shorts) for the most accurate figure.</p>
+  <div class="grid"><div id="w-views"><label for="views">Shorts views per month</label><input id="views" type="number" inputmode="decimal" min="0" step="any" placeholder="1000000"><div class="hint">Use engaged views if you have them.</div></div><div id="w-srpm"><label for="srpm">Shorts RPM (USD)</label><input id="srpm" type="number" inputmode="decimal" min="0" step="any" placeholder="0.05"><div class="hint">Typical range $0.01 – $0.10.</div></div><div id="w-lrpm"><label for="lrpm">Your long-form RPM (USD, optional)</label><input id="lrpm" type="number" inputmode="decimal" min="0" step="any" placeholder="4"><div class="hint">For comparison.</div></div><div id="w-conv"><label for="conv">Viewers who also watch a long video (%) (optional)</label><input id="conv" type="number" inputmode="decimal" min="0" step="any" placeholder="1"><div class="hint">Shorts-to-long-form conversion.</div></div></div>
+  <div class="result" role="status" aria-live="polite">
+    <p class="sub">Result</p>
+    <div class="big" id="out">&mdash;</div>
+    <p class="sub" id="sub">Enter your numbers to calculate.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <p style="margin:14px 0 0"><button type="button" id="reset">Reset</button></p>
+</section>
+<h2>How Shorts monetization works</h2>
+<p>Unlike long-form videos, ads are not attached to individual Shorts. Since February 2023, ads shown between Shorts in the feed are pooled. Each month, YouTube allocates part of that pool to cover music licensing, then distributes the rest to monetizing creators based on their share of total Shorts views. Creators keep <b>45%</b> of the revenue allocated to them; YouTube keeps 55%. Long-form videos work the other way round, with creators keeping 55%.</p>
+<div class="formula">Shorts earnings = Shorts views &divide; 1,000 &times; Shorts RPM</div>
+<p>Because the pool is shared by millions of creators and Shorts ad prices are lower, Shorts RPM is typically one to two orders of magnitude below long-form RPM. Shorts that use licensed music also receive a smaller share, since part of their allocation goes to the music rights holders.</p>
+
+<h2>Typical Shorts RPM by audience</h2>
+<div class="tw"><table><thead><tr><th>Audience mostly in</th><th>Commonly reported Shorts RPM</th><th>Earnings per 1M views</th></tr></thead><tbody>
+<tr><td>United States, Canada, Australia</td><td>$0.05 &ndash; $0.10+</td><td>$50 &ndash; $100+</td></tr>
+<tr><td>UK and Western Europe</td><td>$0.04 &ndash; $0.08</td><td>$40 &ndash; $80</td></tr>
+<tr><td>Global / mixed</td><td>$0.02 &ndash; $0.05</td><td>$20 &ndash; $50</td></tr>
+<tr><td>South Asia, Southeast Asia, LATAM</td><td>$0.005 &ndash; $0.02</td><td>$5 &ndash; $20</td></tr>
+</tbody></table></div>
+<p class="note">Figures are compiled from creator disclosures and vary month to month with the size of the ad pool.</p>
+
+<h2>Shorts as a growth engine</h2>
+<p>The real value of Shorts is rarely the Shorts revenue itself. Shorts help channels reach new viewers quickly and qualify for the YouTube Partner Program (10 million valid public Shorts views in 90 days is one route to the ad-revenue tier). The calculator's "conversion" field estimates how many Shorts viewers go on to watch a long-form video, where each view earns far more. Even a 1% conversion from 1 million Shorts views is 10,000 long-form views &mdash; at a $4 RPM, worth $40 on top of the Shorts income, plus subscribers who keep watching.</p>
+<h3>Ways to raise Shorts income</h3>
+<ul>
+<li><b>Target high-RPM audiences</b> &mdash; English-language content for US, UK and Canadian viewers earns several times more per view.</li>
+<li><b>Use original audio</b> or YouTube Audio Library tracks where possible, so less of your allocation goes to music licensing.</li>
+<li><b>Link to a related long video</b> from every Short using the related-video feature.</li>
+<li><b>Add other revenue</b> &mdash; affiliate links, sponsorships and Shopping can earn more than the Shorts pool itself.</li>
+</ul>
+<p>For long-form channel earnings, use the <a href="youtube-rpm-calculator.html">YouTube RPM calculator</a>.</p>
+<p class="note">Run a website or blog? <a href="embed.html">Embed this calculator free</a> on your own pages.</p>
+<h2>Frequently asked questions</h2>
+<div class="faq"><h3>How much do YouTube Shorts pay per 1,000 views?</h3><p>Typically between $0.01 and $0.10 per 1,000 views, depending mostly on where your viewers are and whether your Shorts use licensed music.</p></div>
+<div class="faq"><h3>How much does 1 million Shorts views pay?</h3><p>Roughly $10 to $100. Channels with mainly US audiences sit at the higher end; channels with mostly South Asian audiences at the lower end.</p></div>
+<div class="faq"><h3>Why do Shorts pay less than long videos?</h3><p>Shorts ads are pooled and shared across all monetizing creators, creators keep 45% rather than 55%, and Shorts ad prices are lower than long-form pre-roll and mid-roll ads.</p></div>
+<div class="faq"><h3>Can I get monetized with Shorts only?</h3><p>Yes. One route into the ad-revenue tier of the YouTube Partner Program is 1,000 subscribers plus 10 million valid public Shorts views in the last 90 days.</p></div>
+<div class="faq"><h3>Does music in Shorts reduce earnings?</h3><p>Yes. Part of the revenue allocated to Shorts with licensed music goes to music rights holders, so original audio keeps more of your share.</p></div>
+<script>
+(function(){
+ var g=function(i){return document.getElementById(i)};
+ function v(id){var x=parseFloat(g(id).value);return isFinite(x)&&x>=0?x:null}
+ function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+ function kp(a){return a.map(function(x){return '<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')}
+ function run(){
+  var vw=v('views'),r=v('srpm'),l=v('lrpm'),c=v('conv'),o='\u2014',s='Enter Shorts views and Shorts RPM.',k='';
+  if(vw!==null&&r!==null){var e=vw/1000*r;o=usd(e)+' / month';s=vw.toLocaleString('en-US')+' views \u00f7 1,000 \u00d7 '+usd(r)+' Shorts RPM';
+   var a=[[usd(e*12),'per year'],[usd(r),'per 1,000 Shorts views']];
+   if(l){a.push([usd(vw/1000*l),'same views as long-form at '+usd(l)+' RPM'])}
+   if(l&&c){var lv=vw*c/100;a.push([usd(lv/1000*l),Math.round(lv).toLocaleString('en-US')+' long-form views driven by Shorts'])}
+   k=kp(a);if(window.cmaTrack)window.cmaTrack('calculator_complete',{calculator_type:'youtube_shorts'})}
+  g('out').textContent=o;g('sub').textContent=s;g('kpis').innerHTML=k;
+ }
+ document.querySelectorAll('.calc input').forEach(function(el){el.addEventListener('input',run)});
+ g('reset').addEventListener('click',function(){document.querySelectorAll('.calc input').forEach(function(i){i.value=''});run()});
+ run();
+})();
+</script>
+<h2>Related calculators</h2><div class="cards"><a class="card" href="youtube-rpm-calculator.html"><b>YouTube RPM Calculator</b><span>YouTube earnings from views</span></a><a class="card" href="ecpm-calculator.html"><b>eCPM Calculator</b><span>publisher earnings per 1,000</span></a><a class="card" href="cpm-calculator.html"><b>CPM Calculator</b><span>cost per 1,000 impressions</span></a><a class="card" href="ad-cost-calculator.html"><b>Ad Cost Calculator</b><span>campaign cost from CPM</span></a></div>
+</main>
+<footer class="site"><div class="wrap"><div class="footlinks"><a href="cpm-calculator.html">CPM Calculator</a><a href="ad-cost-calculator.html">Ad Cost Calculator</a><a href="impressions-calculator.html">Impressions Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="tiktok-ad-cost-calculator.html">TikTok Ad Cost Calculator</a><a href="roas-calculator.html">ROAS Calculator</a><a href="break-even-roas-calculator.html">Break-Even ROAS Calculator</a><a href="roi-calculator.html">Marketing ROI Calculator</a><a href="cac-calculator.html">CAC Calculator</a><a href="ltv-calculator.html">LTV Calculator</a><a href="ad-spend-calculator-for-squarespace.html">Ad Budget for Squarespace</a><a href="ad-spend-calculator-for-wordpress.html">Ad Budget for WordPress</a><a href="youtube-rpm-calculator.html">YouTube RPM Calculator</a><a href="youtube-shorts-earnings-calculator.html">YouTube Shorts Earnings</a><a href="ecpm-calculator.html">eCPM Calculator</a><a href="cpm-benchmarks.html">CPM benchmarks</a><a href="cpm-vs-cpc.html">CPM vs CPC</a><a href="embed.html">Free calculator widget</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p style="margin-top:14px">CalcMyAds is a free set of advertising, marketing and creator calculators. Calculations run in your browser and your numbers are never uploaded.</p><p>Results are planning estimates, not financial advice or a performance guarantee.</p></div></footer>
+</body>
+</html>

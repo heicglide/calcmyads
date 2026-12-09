@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Marketing Calculator Widget — Embed CPM, ROAS &amp; RPM | CalcMyAds</title>
+<meta name="description" content="Add a free CPM, ROAS, CPC or YouTube RPM calculator to your blog or website. Copy one line of code. Responsive, fast, private and no signup.">
+<link rel="canonical" href="https://calcmyads.com/embed.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Marketing Calculator Widget — Embed CPM, ROAS &amp; RPM | CalcMyAds">
+<meta property="og:description" content="Add a free CPM, ROAS, CPC or YouTube RPM calculator to your blog or website. Copy one line of code. Responsive, fast, private and no signup.">
+<meta property="og:url" content="https://calcmyads.com/embed.html">
+<meta property="og:site_name" content="CalcMyAds">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
+  --brand:#1d4ed8; --brand-dark:#1e40af; --brand-soft:#eff6ff; --good:#047857;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--brand)}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+nav.main a:hover{color:var(--brand)}
+nav.main a[aria-current="page"]{color:var(--brand)}
+main{padding:28px 0 8px}
+.eyebrow{color:var(--brand);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.3;margin:38px 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 14px;color:var(--muted)}
+p.lead{font-size:18px;color:var(--ink)}
+ul,ol{color:var(--muted);padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+a{color:var(--brand)}
+.answer{border-left:3px solid var(--brand);background:var(--brand-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.answer p{margin:0;color:var(--ink)}
+.calc{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:20px;margin:22px 0}
+.calc h2{margin:0 0 4px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.result{margin-top:16px;border:1px solid #bfdbfe;background:#fff;border-radius:10px;padding:14px 16px}
+.result .big{font-size:30px;font-weight:700;color:var(--brand-dark);line-height:1.15;margin:2px 0 4px}
+.result .sub{font-size:13.5px;color:var(--muted);margin:0}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#9ca3af}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:var(--brand-dark)}
+code{background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formula{background:#111827;color:#f9fafb;border-radius:10px;padding:14px 16px;margin:0 0 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums}
+.faq{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+.faq h3{margin:0 0 6px;font-size:16.5px}
+.faq p{margin:0}
+.note{font-size:13.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;display:block}
+.card:hover{border-color:var(--brand);background:var(--brand-soft)}
+.card b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.card span{color:var(--muted);font-size:13.5px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;background:var(--soft)}
+footer.site p{font-size:13.5px;margin:0 0 8px}
+footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
+footer.site a:hover{color:var(--brand)}
+.footlinks{display:flex;gap:14px;flex-wrap:wrap}
+.skip{position:absolute;left:-9999px}
+
+[hidden]{display:none!important}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 8px}
+.hub-grid .card{padding:16px}
+.hub-hero{padding:18px 0 6px}
+.hub-hero h1{font-size:38px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:0 6px 6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font-size:20px;color:var(--ink)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.byline{font-size:13.5px;color:var(--muted);margin:-4px 0 16px}
+textarea.embed-code{width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #d1d5db;border-radius:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmyads.com/"}, {"@type": "ListItem", "position": 2, "name": "Free calculator widget", "item": "https://calcmyads.com/embed.html"}]}</script>
+<script src="analytics.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/">Calc<span>MyAds</span></a><nav class="main" aria-label="Main"><a href="cpm-calculator.html">CPM</a><a href="cpc-calculator.html">CPC</a><a href="roas-calculator.html">ROAS</a><a href="roi-calculator.html">ROI</a><a href="youtube-rpm-calculator.html">YouTube RPM</a><a href="cpm-benchmarks.html">Benchmarks</a><a href="/">All calculators</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">For bloggers, agencies &amp; educators</p>
+<h1>Embed a free calculator on your website</h1>
+<p class="lead">Give your readers a working CPM, ROAS, CPC or YouTube RPM calculator inside your own article. Copy the code, paste it into any page &mdash; WordPress, Squarespace, Webflow, Wix, Ghost, Blogger or plain HTML.</p>
+<section class="calc">
+<h2>1. Choose a calculator</h2>
+<div class="grid"><div><label for="w-pick">Calculator</label><select id="w-pick">
+<option value="cpm">CPM calculator</option><option value="roas">ROAS calculator</option><option value="cpc">CPC calculator</option><option value="rpm">YouTube RPM calculator</option><option value="breakeven">Break-even ROAS calculator</option>
+</select></div><div><label for="w-height">Height (px)</label><input id="w-height" type="number" value="360" min="280" step="10"></div></div>
+<h2 style="margin-top:18px">2. Copy the code</h2>
+<textarea class="embed-code" id="w-code" readonly></textarea>
+<p style="margin:10px 0 0"><button type="button" class="primary" id="w-copy">Copy embed code</button></p>
+<h2 style="margin-top:18px">3. Preview</h2>
+<div id="w-preview"></div>
+</section>
+<h2>Why embed a calculator?</h2>
+<ul>
+<li><b>Readers stay on your page</b> and get an instant answer instead of leaving to search for a tool.</li>
+<li><b>Better content:</b> an interactive calculator turns a formula explanation into something useful, which is exactly what people searching for "how to calculate ROAS" want.</li>
+<li><b>Zero maintenance:</b> we host it, keep the formulas current and fix any issues.</li>
+<li><b>Private and lightweight:</b> no cookies, no tracking scripts and no ads inside the widget.</li>
+</ul>
+<h2>Terms</h2>
+<p>The widget is free for any website, including commercial sites. Please keep the small "Calculator by CalcMyAds" credit link visible. You may adjust the height and container width. If you need a custom-branded version for a course or client report, <a href="contact.html">get in touch</a>.</p>
+
+
+<script>
+(function(){
+ var pick=document.getElementById('w-pick'),h=document.getElementById('w-height'),code=document.getElementById('w-code'),pre=document.getElementById('w-preview');
+ var names={cpm:'CPM Calculator',roas:'ROAS Calculator',cpc:'CPC Calculator',rpm:'YouTube RPM Calculator',breakeven:'Break-Even ROAS Calculator'};
+ var pages={cpm:'cpm-calculator.html',roas:'roas-calculator.html',cpc:'cpc-calculator.html',rpm:'youtube-rpm-calculator.html',breakeven:'break-even-roas-calculator.html'};
+ function build(){var c=pick.value,ht=Math.max(280,parseInt(h.value,10)||360);
+  var s='<iframe src="https://calcmyads.com/widget.html?c='+c+'" title="'+names[c]+'" width="100%" height="'+ht+'" style="border:0;max-width:640px" loading="lazy"></iframe>\n<p style="font-size:12px;margin:4px 0 0">'+names[c]+' by <a href="https://calcmyads.com/'+pages[c]+'">CalcMyAds</a></p>';
+  code.value=s;pre.innerHTML=s.replace('https://calcmyads.com/widget.html','widget.html');}
+ pick.addEventListener('change',build);h.addEventListener('input',build);
+ document.getElementById('w-copy').addEventListener('click',function(e){code.select();try{navigator.clipboard.writeText(code.value)}catch(_){document.execCommand('copy')}e.target.textContent='Copied!';setTimeout(function(){e.target.textContent='Copy embed code'},1500);if(window.cmaTrack)window.cmaTrack('embed_code_copied',{calculator:pick.value})});
+ build();
+})();
+</script>
+
+</main>
+<footer class="site"><div class="wrap"><div class="footlinks"><a href="cpm-calculator.html">CPM Calculator</a><a href="ad-cost-calculator.html">Ad Cost Calculator</a><a href="impressions-calculator.html">Impressions Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="tiktok-ad-cost-calculator.html">TikTok Ad Cost Calculator</a><a href="roas-calculator.html">ROAS Calculator</a><a href="break-even-roas-calculator.html">Break-Even ROAS Calculator</a><a href="roi-calculator.html">Marketing ROI Calculator</a><a href="cac-calculator.html">CAC Calculator</a><a href="ltv-calculator.html">LTV Calculator</a><a href="ad-spend-calculator-for-squarespace.html">Ad Budget for Squarespace</a><a href="ad-spend-calculator-for-wordpress.html">Ad Budget for WordPress</a><a href="youtube-rpm-calculator.html">YouTube RPM Calculator</a><a href="youtube-shorts-earnings-calculator.html">YouTube Shorts Earnings</a><a href="ecpm-calculator.html">eCPM Calculator</a><a href="cpm-benchmarks.html">CPM benchmarks</a><a href="cpm-vs-cpc.html">CPM vs CPC</a><a href="embed.html">Free calculator widget</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p style="margin-top:14px">CalcMyAds is a free set of advertising, marketing and creator calculators. Calculations run in your browser and your numbers are never uploaded.</p><p>Results are planning estimates, not financial advice or a performance guarantee.</p></div></footer>
+</body>
+</html>

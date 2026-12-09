@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LTV Calculator — Customer Lifetime Value for Ecommerce &amp; SaaS</title>
+<meta name="description" content="Calculate customer lifetime value (LTV/CLV) for ecommerce or subscriptions from order value, purchase frequency, retention or churn and margin. Includes LTV:CAC.">
+<link rel="canonical" href="https://calcmyads.com/ltv-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LTV Calculator — Customer Lifetime Value for Ecommerce &amp; SaaS">
+<meta property="og:description" content="Calculate customer lifetime value (LTV/CLV) for ecommerce or subscriptions from order value, purchase frequency, retention or churn and margin. Includes LTV:CAC.">
+<meta property="og:url" content="https://calcmyads.com/ltv-calculator.html">
+<meta property="og:site_name" content="CalcMyAds">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
+  --brand:#1d4ed8; --brand-dark:#1e40af; --brand-soft:#eff6ff; --good:#047857;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--brand)}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+nav.main a:hover{color:var(--brand)}
+nav.main a[aria-current="page"]{color:var(--brand)}
+main{padding:28px 0 8px}
+.eyebrow{color:var(--brand);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.3;margin:38px 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 14px;color:var(--muted)}
+p.lead{font-size:18px;color:var(--ink)}
+ul,ol{color:var(--muted);padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+a{color:var(--brand)}
+.answer{border-left:3px solid var(--brand);background:var(--brand-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.answer p{margin:0;color:var(--ink)}
+.calc{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:20px;margin:22px 0}
+.calc h2{margin:0 0 4px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.result{margin-top:16px;border:1px solid #bfdbfe;background:#fff;border-radius:10px;padding:14px 16px}
+.result .big{font-size:30px;font-weight:700;color:var(--brand-dark);line-height:1.15;margin:2px 0 4px}
+.result .sub{font-size:13.5px;color:var(--muted);margin:0}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#9ca3af}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:var(--brand-dark)}
+code{background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formula{background:#111827;color:#f9fafb;border-radius:10px;padding:14px 16px;margin:0 0 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums}
+.faq{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+.faq h3{margin:0 0 6px;font-size:16.5px}
+.faq p{margin:0}
+.note{font-size:13.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;display:block}
+.card:hover{border-color:var(--brand);background:var(--brand-soft)}
+.card b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.card span{color:var(--muted);font-size:13.5px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;background:var(--soft)}
+footer.site p{font-size:13.5px;margin:0 0 8px}
+footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
+footer.site a:hover{color:var(--brand)}
+.footlinks{display:flex;gap:14px;flex-wrap:wrap}
+.skip{position:absolute;left:-9999px}
+
+[hidden]{display:none!important}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 8px}
+.hub-grid .card{padding:16px}
+.hub-hero{padding:18px 0 6px}
+.hub-hero h1{font-size:38px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:0 6px 6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font-size:20px;color:var(--ink)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.byline{font-size:13.5px;color:var(--muted);margin:-4px 0 16px}
+textarea.embed-code{width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #d1d5db;border-radius:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmyads.com/"}, {"@type": "ListItem", "position": 2, "name": "LTV Calculator", "item": "https://calcmyads.com/ltv-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Customer Lifetime Value Calculator", "url": "https://calcmyads.com/ltv-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "CalcMyAds", "url": "https://calcmyads.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate customer lifetime value?", "acceptedAnswer": {"@type": "Answer", "text": "For ecommerce, multiply average order value by orders per year, years as a customer and gross margin. For subscriptions, multiply monthly revenue by gross margin and divide by monthly churn."}}, {"@type": "Question", "name": "What is a good LTV:CAC ratio?", "acceptedAnswer": {"@type": "Answer", "text": "3:1 is the common benchmark for a healthy business. Below 1:1 means you lose money on each customer."}}, {"@type": "Question", "name": "Should LTV use revenue or profit?", "acceptedAnswer": {"@type": "Answer", "text": "Use gross profit (revenue times gross margin) when comparing with CAC. Revenue LTV overstates what you can afford to spend."}}, {"@type": "Question", "name": "Is LTV the same as CLV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. LTV, CLV and CLTV all refer to customer lifetime value."}}, {"@type": "Question", "name": "How can I estimate LTV for a new store?", "acceptedAnswer": {"@type": "Answer", "text": "Use industry repeat-purchase rates as a starting point, keep the lifespan conservative (one to two years), and replace estimates with cohort data after six months."}}]}</script>
+<script src="analytics.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/">Calc<span>MyAds</span></a><nav class="main" aria-label="Main"><a href="cpm-calculator.html">CPM</a><a href="cpc-calculator.html">CPC</a><a href="roas-calculator.html">ROAS</a><a href="roi-calculator.html">ROI</a><a href="youtube-rpm-calculator.html">YouTube RPM</a><a href="cpm-benchmarks.html">Benchmarks</a><a href="/">All calculators</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">Profitability</p>
+<h1>LTV Calculator</h1>
+<p class="lead">Customer lifetime value tells you how much a customer is worth over the whole relationship &mdash; and therefore how much you can afford to spend to acquire one.</p>
+<div class="answer"><p><b>Quick answer:</b> ecommerce LTV = average order value &times; orders per year &times; years as a customer &times; gross margin. A $50 order, 3 orders a year, 2 years and a 60% margin gives an <b>LTV of $180</b> in gross profit. Subscription LTV = monthly revenue &times; margin &divide; monthly churn.</p></div>
+<section class="calc">
+  <h2>Calculate lifetime value</h2>
+  <p class="hint" style="margin-bottom:14px">Choose your business model. All values are averages per customer.</p>
+  <div class="grid"><div><label for="mode">I want to calculate</label><select id="mode"><option value="ecom">Ecommerce / repeat purchases</option><option value="sub">Subscription / SaaS</option></select></div><div id="w-aov"><label for="aov">Average order value (USD)</label><input id="aov" type="number" inputmode="decimal" min="0" step="any" placeholder="50"></div><div id="w-freq"><label for="freq">Orders per customer per year</label><input id="freq" type="number" inputmode="decimal" min="0" step="any" placeholder="3"></div><div id="w-years"><label for="years">Average customer lifespan (years)</label><input id="years" type="number" inputmode="decimal" min="0" step="any" placeholder="2"></div><div id="w-arpu"><label for="arpu">Revenue per customer per month (USD)</label><input id="arpu" type="number" inputmode="decimal" min="0" step="any" placeholder="30"></div><div id="w-churn"><label for="churn">Monthly churn rate (%)</label><input id="churn" type="number" inputmode="decimal" min="0" step="any" placeholder="4"><div class="hint">Share of customers who cancel each month.</div></div><div id="w-gm"><label for="gm">Gross margin (%)</label><input id="gm" type="number" inputmode="decimal" min="0" step="any" placeholder="60"></div><div id="w-cac"><label for="cac">Customer acquisition cost (USD, optional)</label><input id="cac" type="number" inputmode="decimal" min="0" step="any" placeholder="60"><div class="hint">For LTV:CAC.</div></div></div>
+  <div class="result" role="status" aria-live="polite">
+    <p class="sub">Result</p>
+    <div class="big" id="out">&mdash;</div>
+    <p class="sub" id="sub">Enter your numbers to calculate.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <p style="margin:14px 0 0"><button type="button" id="reset">Reset</button></p>
+</section>
+<h2>Two ways to calculate LTV</h2>
+<h3>Ecommerce and repeat-purchase businesses</h3>
+<div class="formula">LTV = AOV &times; purchase frequency per year &times; lifespan in years &times; gross margin</div>
+<p>Use cohort data where possible: take customers acquired in one month and track how much gross profit they generate over the following 12&ndash;24 months. Averages across all customers tend to overstate LTV because your oldest, most loyal customers dominate the figures.</p>
+<h3>Subscription and SaaS businesses</h3>
+<div class="formula">LTV = monthly revenue per customer &times; gross margin &divide; monthly churn rate</div>
+<p>With 4% monthly churn, the average customer stays about 25 months (1 &divide; 0.04). Reducing churn from 4% to 3% raises lifespan to 33 months &mdash; a 33% increase in LTV without acquiring a single new customer.</p>
+
+<h2>Why LTV uses gross margin</h2>
+<p>Revenue-based LTV is popular because it produces bigger numbers, but you cannot spend revenue on acquisition, only profit. Using gross margin makes LTV directly comparable with <a href="cac-calculator.html">CAC</a>, so the LTV:CAC ratio is meaningful.</p>
+
+<h2>LTV:CAC guidelines</h2>
+<div class="tw"><table><thead><tr><th>LTV:CAC</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Below 1:1</td><td>Each customer costs more than they are worth</td></tr>
+<tr><td>1:1 &ndash; 3:1</td><td>Marginal; little room for overheads</td></tr>
+<tr><td>3:1 &ndash; 5:1</td><td>Healthy and sustainable</td></tr>
+<tr><td>Above 5:1</td><td>Very efficient; you may be under-investing in growth</td></tr>
+</tbody></table></div>
+
+<h2>How to increase LTV</h2>
+<ul>
+<li><b>Post-purchase email and SMS flows</b> that bring customers back for a second order &mdash; the biggest LTV jump usually happens between order one and order two.</li>
+<li><b>Subscriptions and replenishment reminders</b> for consumable products.</li>
+<li><b>Annual plans</b> in SaaS, which reduce churn.</li>
+<li><b>Better onboarding</b> so customers reach value quickly.</li>
+</ul>
+<p>Use LTV to set a smarter target in the <a href="break-even-roas-calculator.html">break-even ROAS calculator</a>: with strong repeat purchases, a first-order ROAS slightly below break-even can still be profitable.</p>
+<p class="note">Run a website or blog? <a href="embed.html">Embed this calculator free</a> on your own pages.</p>
+<h2>Frequently asked questions</h2>
+<div class="faq"><h3>How do you calculate customer lifetime value?</h3><p>For ecommerce, multiply average order value by orders per year, years as a customer and gross margin. For subscriptions, multiply monthly revenue by gross margin and divide by monthly churn.</p></div>
+<div class="faq"><h3>What is a good LTV:CAC ratio?</h3><p>3:1 is the common benchmark for a healthy business. Below 1:1 means you lose money on each customer.</p></div>
+<div class="faq"><h3>Should LTV use revenue or profit?</h3><p>Use gross profit (revenue times gross margin) when comparing with CAC. Revenue LTV overstates what you can afford to spend.</p></div>
+<div class="faq"><h3>Is LTV the same as CLV?</h3><p>Yes. LTV, CLV and CLTV all refer to customer lifetime value.</p></div>
+<div class="faq"><h3>How can I estimate LTV for a new store?</h3><p>Use industry repeat-purchase rates as a starting point, keep the lifespan conservative (one to two years), and replace estimates with cohort data after six months.</p></div>
+<script>
+(function(){
+ var g=function(i){return document.getElementById(i)};var mode=g('mode');
+ function v(id){var x=parseFloat(g(id).value);return isFinite(x)&&x>=0?x:null}
+ function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+ function kp(a){return a.map(function(x){return '<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')}
+ function show(ids){['aov','freq','years','arpu','churn','gm','cac'].forEach(function(i){g('w-'+i).hidden=ids.indexOf(i)<0})}
+ function run(){
+  var m=mode.value,gm=v('gm'),cac=v('cac'),o='\u2014',s='Enter your averages.',k='',ltv=null,rev=null,arr=[];
+  if(m==='ecom'){show(['aov','freq','years','gm','cac']);var a=v('aov'),f=v('freq'),y=v('years');if(a&&f&&y&&gm!==null){rev=a*f*y;ltv=rev*gm/100;s=usd(a)+' \u00d7 '+f+' orders/yr \u00d7 '+y+' yrs \u00d7 '+gm+'% margin';arr.push([Math.round(f*y)+' orders','over the customer lifetime'])}}
+  else{show(['arpu','churn','gm','cac']);var r=v('arpu'),c=v('churn');if(r&&c&&gm!==null){var life=1/(c/100);rev=r*life;ltv=rev*gm/100;s=usd(r)+'/mo \u00d7 '+gm+'% margin \u00f7 '+c+'% churn';arr.push([life.toFixed(1)+' months','average customer lifespan'])}}
+  if(ltv!==null){o=usd(ltv)+' LTV';arr.unshift([usd(rev),'lifetime revenue']);if(cac){var q=ltv/cac;arr.push([q.toFixed(1)+':1','LTV:CAC'+(q<1?' \u2014 unprofitable':q<3?' \u2014 below 3:1':' \u2014 healthy')]);arr.push([usd(ltv/3),'max CAC for a 3:1 ratio'])}
+   k=kp(arr);if(window.cmaTrack)window.cmaTrack('calculator_complete',{calculator_type:'ltv_'+m})}
+  g('out').textContent=o;g('sub').textContent=s;g('kpis').innerHTML=k;
+ }
+ document.querySelectorAll('.calc input,.calc select').forEach(function(el){el.addEventListener('input',run);el.addEventListener('change',run)});
+ g('reset').addEventListener('click',function(){document.querySelectorAll('.calc input').forEach(function(i){i.value=''});mode.value='ecom';run()});
+ run();
+})();
+</script>
+<h2>Related calculators</h2><div class="cards"><a class="card" href="roas-calculator.html"><b>ROAS Calculator</b><span>return on ad spend</span></a><a class="card" href="break-even-roas-calculator.html"><b>Break-Even ROAS Calculator</b><span>the ROAS you need to profit</span></a><a class="card" href="roi-calculator.html"><b>Marketing ROI Calculator</b><span>net return on marketing</span></a><a class="card" href="cac-calculator.html"><b>CAC Calculator</b><span>customer acquisition cost & payback</span></a><a class="card" href="cpm-calculator.html"><b>CPM Calculator</b><span>cost per 1,000 impressions</span></a><a class="card" href="ad-cost-calculator.html"><b>Ad Cost Calculator</b><span>campaign cost from CPM</span></a></div>
+</main>
+<footer class="site"><div class="wrap"><div class="footlinks"><a href="cpm-calculator.html">CPM Calculator</a><a href="ad-cost-calculator.html">Ad Cost Calculator</a><a href="impressions-calculator.html">Impressions Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="tiktok-ad-cost-calculator.html">TikTok Ad Cost Calculator</a><a href="roas-calculator.html">ROAS Calculator</a><a href="break-even-roas-calculator.html">Break-Even ROAS Calculator</a><a href="roi-calculator.html">Marketing ROI Calculator</a><a href="cac-calculator.html">CAC Calculator</a><a href="ltv-calculator.html">LTV Calculator</a><a href="ad-spend-calculator-for-squarespace.html">Ad Budget for Squarespace</a><a href="ad-spend-calculator-for-wordpress.html">Ad Budget for WordPress</a><a href="youtube-rpm-calculator.html">YouTube RPM Calculator</a><a href="youtube-shorts-earnings-calculator.html">YouTube Shorts Earnings</a><a href="ecpm-calculator.html">eCPM Calculator</a><a href="cpm-benchmarks.html">CPM benchmarks</a><a href="cpm-vs-cpc.html">CPM vs CPC</a><a href="embed.html">Free calculator widget</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p style="margin-top:14px">CalcMyAds is a free set of advertising, marketing and creator calculators. Calculations run in your browser and your numbers are never uploaded.</p><p>Results are planning estimates, not financial advice or a performance guarantee.</p></div></footer>
+</body>
+</html>

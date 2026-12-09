@@ -1,1 +1,170 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CPM vs. CPC | CalcMyAds</title><meta name="description" content="Understand the difference between cost per thousand impressions and cost per click."><link rel="canonical" href="https://calcmyads.com/cpm-vs-cpc.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="CPM vs. CPC | CalcMyAds"><meta property="og:description" content="Understand the difference between cost per thousand impressions and cost per click."><meta property="og:url" content="https://calcmyads.com/cpm-vs-cpc.html"><meta property="og:site_name" content="CalcMyAds"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#ffffff"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"></head><body><header class="site-header"><div class="nav-shell"><a class="brand" href="index.html" aria-label="CalcMyAds home"><span class="brand-mark" aria-hidden="true">C</span><span>CalcMyAds</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Open navigation</span><span></span><span></span><span></span></button><nav id="site-nav" class="site-nav" aria-label="Primary navigation"><a href="index.html">CPM</a><a href="cpc-calculator.html">CPC</a><a href="ctr-calculator.html">CTR</a><a href="roas-calculator.html">ROAS</a><a href="guides.html">Guides</a><a class="nav-cta" href="index.html#all-tools">All tools</a></nav></div></header><main class="document-page"><header><span class="eyebrow">CalcMyAds</span><h1>CPM vs. CPC</h1><p>Understand the difference between cost per thousand impressions and cost per click.</p></header><article class="prose"><h2>CPM measures exposure</h2><p>CPM shows the cost of 1,000 impressions. It is common in reach, awareness, display, video, and publisher reporting.</p><h2>CPC measures clicks</h2><p>CPC shows the average cost of one click. It is useful when traffic is the immediate campaign goal.</p><h2>Use both with context</h2><p>A low CPM does not guarantee clicks, and a low CPC does not guarantee conversions. Review CTR, conversion rate, revenue, and profit alongside cost metrics.</p></article></main><footer class="site-footer"><div class="footer-grid"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CalcMyAds</span></a><p>Fast, private advertising calculators for marketers, publishers, and creators.</p></div><div><h2>Tools</h2><a href="index.html">CPM Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="roas-calculator.html">ROAS Calculator</a></div><div><h2>Company</h2><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button class="privacy-choices" type="button">Privacy choices</button></div></div><div class="footer-bottom"><span>© 2026 CalcMyAds</span><span>Calculations run in your browser.</span></div></footer><script src="app.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPM vs CPC — Which Bidding Model Should You Use? (2026 Guide)</title>
+<meta name="description" content="CPM vs CPC explained with formulas, examples and a break-even comparison. Learn when to pay per impression, when to pay per click, and how to convert between them.">
+<link rel="canonical" href="https://calcmyads.com/cpm-vs-cpc.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CPM vs CPC — Which Bidding Model Should You Use? (2026 Guide)">
+<meta property="og:description" content="CPM vs CPC explained with formulas, examples and a break-even comparison. Learn when to pay per impression, when to pay per click, and how to convert between them.">
+<meta property="og:url" content="https://calcmyads.com/cpm-vs-cpc.html">
+<meta property="og:site_name" content="CalcMyAds">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
+  --brand:#1d4ed8; --brand-dark:#1e40af; --brand-soft:#eff6ff; --good:#047857;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--brand)}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+nav.main a:hover{color:var(--brand)}
+nav.main a[aria-current="page"]{color:var(--brand)}
+main{padding:28px 0 8px}
+.eyebrow{color:var(--brand);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.3;margin:38px 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 14px;color:var(--muted)}
+p.lead{font-size:18px;color:var(--ink)}
+ul,ol{color:var(--muted);padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+a{color:var(--brand)}
+.answer{border-left:3px solid var(--brand);background:var(--brand-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.answer p{margin:0;color:var(--ink)}
+.calc{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:20px;margin:22px 0}
+.calc h2{margin:0 0 4px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.result{margin-top:16px;border:1px solid #bfdbfe;background:#fff;border-radius:10px;padding:14px 16px}
+.result .big{font-size:30px;font-weight:700;color:var(--brand-dark);line-height:1.15;margin:2px 0 4px}
+.result .sub{font-size:13.5px;color:var(--muted);margin:0}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#9ca3af}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:var(--brand-dark)}
+code{background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formula{background:#111827;color:#f9fafb;border-radius:10px;padding:14px 16px;margin:0 0 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums}
+.faq{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+.faq h3{margin:0 0 6px;font-size:16.5px}
+.faq p{margin:0}
+.note{font-size:13.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;display:block}
+.card:hover{border-color:var(--brand);background:var(--brand-soft)}
+.card b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.card span{color:var(--muted);font-size:13.5px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;background:var(--soft)}
+footer.site p{font-size:13.5px;margin:0 0 8px}
+footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
+footer.site a:hover{color:var(--brand)}
+.footlinks{display:flex;gap:14px;flex-wrap:wrap}
+.skip{position:absolute;left:-9999px}
+
+[hidden]{display:none!important}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 8px}
+.hub-grid .card{padding:16px}
+.hub-hero{padding:18px 0 6px}
+.hub-hero h1{font-size:38px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:0 6px 6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font-size:20px;color:var(--ink)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.byline{font-size:13.5px;color:var(--muted);margin:-4px 0 16px}
+textarea.embed-code{width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #d1d5db;border-radius:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmyads.com/"}, {"@type": "ListItem", "position": 2, "name": "CPM vs CPC", "item": "https://calcmyads.com/cpm-vs-cpc.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is CPM or CPC better?", "acceptedAnswer": {"@type": "Answer", "text": "Neither is always better. CPM suits awareness and high-CTR creative; CPC suits traffic goals and untested campaigns. Compare them using effective CPC."}}, {"@type": "Question", "name": "How do I convert CPM to CPC?", "acceptedAnswer": {"@type": "Answer", "text": "Divide CPM by 1,000 times your CTR. A $10 CPM with a 1% CTR equals a $1.00 effective CPC."}}, {"@type": "Question", "name": "Why is my CPC high when my CPM is low?", "acceptedAnswer": {"@type": "Answer", "text": "Your click-through rate is low. Improve the hook, offer or targeting to raise CTR and lower effective CPC."}}, {"@type": "Question", "name": "Do Facebook ads charge by CPM or CPC?", "acceptedAnswer": {"@type": "Answer", "text": "Meta bills most campaigns per impression by default, with an option to pay per link click for some objectives."}}, {"@type": "Question", "name": "What is CPA and how does it relate?", "acceptedAnswer": {"@type": "Answer", "text": "CPA is cost per acquisition: total cost divided by conversions. It combines CPM, CTR and conversion rate into the number that best reflects profitability."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CPM vs CPC", "description": "CPM vs CPC explained with formulas, examples and a break-even comparison. Learn when to pay per impression, when to pay per click, and how to convert between them.", "mainEntityOfPage": "https://calcmyads.com/cpm-vs-cpc.html", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "CalcMyAds", "url": "https://calcmyads.com/about.html"}, "publisher": {"@type": "Organization", "name": "CalcMyAds", "url": "https://calcmyads.com/"}}</script>
+<script src="analytics.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/">Calc<span>MyAds</span></a><nav class="main" aria-label="Main"><a href="cpm-calculator.html">CPM</a><a href="cpc-calculator.html">CPC</a><a href="roas-calculator.html">ROAS</a><a href="roi-calculator.html">ROI</a><a href="youtube-rpm-calculator.html">YouTube RPM</a><a href="cpm-benchmarks.html">Benchmarks</a><a href="/">All calculators</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">Guide</p>
+<h1>CPM vs CPC: which should you pay for?</h1>
+<p class="byline">By the CalcMyAds team · Updated December 9, 2026</p>
+<p class="lead">CPM charges for impressions; CPC charges for clicks. Neither is cheaper by default &mdash; the better choice depends on your goal and your click-through rate.</p>
+<div class="answer"><p><b>Quick answer:</b> choose <b>CPM</b> for awareness, reach and video views, or when your ads earn a high CTR. Choose <b>CPC</b> when you need traffic and your CTR is unproven. They cost the same when <code>CPC = CPM &divide; (1,000 &times; CTR)</code>: a $10 CPM at a 1% CTR equals a $1.00 CPC.</p></div>
+
+<h2>Definitions</h2>
+<div class="tw"><table><thead><tr><th></th><th>CPM (cost per mille)</th><th>CPC (cost per click)</th></tr></thead><tbody>
+<tr><td>You pay for</td><td>Every 1,000 impressions</td><td>Each click</td></tr>
+<tr><td>Formula</td><td>cost &divide; impressions &times; 1,000</td><td>cost &divide; clicks</td></tr>
+<tr><td>Who carries CTR risk</td><td>Advertiser</td><td>Platform</td></tr>
+<tr><td>Best for</td><td>Awareness, reach, video, retargeting</td><td>Traffic, lead generation, search</td></tr>
+<tr><td>Typical range (2026)</td><td>$2 &ndash; $20</td><td>$0.40 &ndash; $5+ (search much higher in some niches)</td></tr>
+</tbody></table></div>
+
+<h2>The conversion formula</h2>
+<p>Every CPM can be expressed as an effective CPC, and vice versa, once you know CTR:</p>
+<div class="formula">Effective CPC = CPM &divide; (1,000 &times; CTR)<br>Effective CPM = CPC &times; CTR &times; 1,000</div>
+<div class="tw"><table><thead><tr><th>CPM</th><th>CTR 0.5%</th><th>CTR 1%</th><th>CTR 2%</th></tr></thead><tbody>
+<tr><td>$5</td><td>$1.00 CPC</td><td>$0.50 CPC</td><td>$0.25 CPC</td></tr>
+<tr><td>$10</td><td>$2.00 CPC</td><td>$1.00 CPC</td><td>$0.50 CPC</td></tr>
+<tr><td>$20</td><td>$4.00 CPC</td><td>$2.00 CPC</td><td>$1.00 CPC</td></tr>
+</tbody></table></div>
+<p>The table shows the key insight: <b>if your ads earn a higher CTR than the platform expects, CPM buying gives you cheaper clicks.</b> If your CTR is lower, CPC buying protects you, because the platform absorbs the cost of impressions nobody clicked.</p>
+
+<h2>When to choose CPM</h2>
+<ul>
+<li><b>Brand awareness and reach</b> &mdash; you want to be seen, and clicks are a bonus.</li>
+<li><b>Video and Shorts/Reels campaigns</b>, where views matter more than clicks.</li>
+<li><b>Retargeting warm audiences</b> who already know you and click at high rates.</li>
+<li><b>Proven creative</b> with a CTR comfortably above average.</li>
+</ul>
+<h2>When to choose CPC</h2>
+<ul>
+<li><b>Search ads</b>, where intent is high and clicks are what you are buying.</li>
+<li><b>New campaigns</b> with untested creative and unknown CTR.</li>
+<li><b>Small budgets</b> where every dollar must produce a visit.</li>
+<li><b>Lead generation and ecommerce traffic</b>, when you measure success by cost per acquisition.</li>
+</ul>
+
+<h2>Smart bidding changes the question</h2>
+<p>On Meta, Google, TikTok and LinkedIn, most advertisers now use automated bidding toward a conversion goal. You are usually billed on impressions (Meta) or clicks (Google Search) regardless, but the algorithm optimises for conversions. In that world, the metric that matters is <b>cost per acquisition</b> and <b>ROAS</b>. CPM and CPC become diagnostics: high CPM means expensive audiences or weak relevance; high CPC with normal CPM means low CTR, which points at the creative.</p>
+
+<h2>Worked example</h2>
+<p>You have $2,000. Option A: CPM at $8. Option B: CPC at $0.90. Your historical CTR is 1.2%.</p>
+<ul>
+<li>Option A buys 250,000 impressions &times; 1.2% = <b>3,000 clicks</b> (effective CPC $0.67).</li>
+<li>Option B buys $2,000 &divide; $0.90 = <b>2,222 clicks</b>.</li>
+</ul>
+<p>CPM wins &mdash; as long as the 1.2% CTR holds. If CTR fell to 0.8%, Option A would deliver 2,000 clicks and CPC would win. Run your own numbers in the <a href="cpm-calculator.html">CPM calculator</a> and <a href="cpc-calculator.html">CPC calculator</a>, and compare platforms on the <a href="cpm-benchmarks.html">CPM benchmarks</a> page.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq"><h3>Is CPM or CPC better?</h3><p>Neither is always better. CPM suits awareness and high-CTR creative; CPC suits traffic goals and untested campaigns. Compare them using effective CPC.</p></div>
+<div class="faq"><h3>How do I convert CPM to CPC?</h3><p>Divide CPM by 1,000 times your CTR. A $10 CPM with a 1% CTR equals a $1.00 effective CPC.</p></div>
+<div class="faq"><h3>Why is my CPC high when my CPM is low?</h3><p>Your click-through rate is low. Improve the hook, offer or targeting to raise CTR and lower effective CPC.</p></div>
+<div class="faq"><h3>Do Facebook ads charge by CPM or CPC?</h3><p>Meta bills most campaigns per impression by default, with an option to pay per link click for some objectives.</p></div>
+<div class="faq"><h3>What is CPA and how does it relate?</h3><p>CPA is cost per acquisition: total cost divided by conversions. It combines CPM, CTR and conversion rate into the number that best reflects profitability.</p></div>
+
+<h2>Related calculators</h2><div class="cards"><a class="card" href="cpm-calculator.html"><b>CPM Calculator</b><span>cost per 1,000 impressions</span></a><a class="card" href="ad-cost-calculator.html"><b>Ad Cost Calculator</b><span>campaign cost from CPM</span></a><a class="card" href="impressions-calculator.html"><b>Impressions Calculator</b><span>impressions your budget buys</span></a><a class="card" href="cpc-calculator.html"><b>CPC Calculator</b><span>cost per click and CPA</span></a><a class="card" href="roas-calculator.html"><b>ROAS Calculator</b><span>return on ad spend</span></a><a class="card" href="break-even-roas-calculator.html"><b>Break-Even ROAS Calculator</b><span>the ROAS you need to profit</span></a></div>
+</main>
+<footer class="site"><div class="wrap"><div class="footlinks"><a href="cpm-calculator.html">CPM Calculator</a><a href="ad-cost-calculator.html">Ad Cost Calculator</a><a href="impressions-calculator.html">Impressions Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="tiktok-ad-cost-calculator.html">TikTok Ad Cost Calculator</a><a href="roas-calculator.html">ROAS Calculator</a><a href="break-even-roas-calculator.html">Break-Even ROAS Calculator</a><a href="roi-calculator.html">Marketing ROI Calculator</a><a href="cac-calculator.html">CAC Calculator</a><a href="ltv-calculator.html">LTV Calculator</a><a href="ad-spend-calculator-for-squarespace.html">Ad Budget for Squarespace</a><a href="ad-spend-calculator-for-wordpress.html">Ad Budget for WordPress</a><a href="youtube-rpm-calculator.html">YouTube RPM Calculator</a><a href="youtube-shorts-earnings-calculator.html">YouTube Shorts Earnings</a><a href="ecpm-calculator.html">eCPM Calculator</a><a href="cpm-benchmarks.html">CPM benchmarks</a><a href="cpm-vs-cpc.html">CPM vs CPC</a><a href="embed.html">Free calculator widget</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p style="margin-top:14px">CalcMyAds is a free set of advertising, marketing and creator calculators. Calculations run in your browser and your numbers are never uploaded.</p><p>Results are planning estimates, not financial advice or a performance guarantee.</p></div></footer>
+</body>
+</html>

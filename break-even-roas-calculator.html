@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break-Even ROAS Calculator — The Minimum ROAS to Profit</title>
+<meta name="description" content="Find your break-even ROAS and maximum CPA from price, product cost, shipping, payment fees and returns. Know the exact ROAS your ads need before you scale.">
+<link rel="canonical" href="https://calcmyads.com/break-even-roas-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Break-Even ROAS Calculator — The Minimum ROAS to Profit">
+<meta property="og:description" content="Find your break-even ROAS and maximum CPA from price, product cost, shipping, payment fees and returns. Know the exact ROAS your ads need before you scale.">
+<meta property="og:url" content="https://calcmyads.com/break-even-roas-calculator.html">
+<meta property="og:site_name" content="CalcMyAds">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
+  --brand:#1d4ed8; --brand-dark:#1e40af; --brand-soft:#eff6ff; --good:#047857;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--brand)}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+nav.main a:hover{color:var(--brand)}
+nav.main a[aria-current="page"]{color:var(--brand)}
+main{padding:28px 0 8px}
+.eyebrow{color:var(--brand);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.3;margin:38px 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 14px;color:var(--muted)}
+p.lead{font-size:18px;color:var(--ink)}
+ul,ol{color:var(--muted);padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+a{color:var(--brand)}
+.answer{border-left:3px solid var(--brand);background:var(--brand-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.answer p{margin:0;color:var(--ink)}
+.calc{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:20px;margin:22px 0}
+.calc h2{margin:0 0 4px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.result{margin-top:16px;border:1px solid #bfdbfe;background:#fff;border-radius:10px;padding:14px 16px}
+.result .big{font-size:30px;font-weight:700;color:var(--brand-dark);line-height:1.15;margin:2px 0 4px}
+.result .sub{font-size:13.5px;color:var(--muted);margin:0}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#9ca3af}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:var(--brand-dark)}
+code{background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formula{background:#111827;color:#f9fafb;border-radius:10px;padding:14px 16px;margin:0 0 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums}
+.faq{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+.faq h3{margin:0 0 6px;font-size:16.5px}
+.faq p{margin:0}
+.note{font-size:13.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;display:block}
+.card:hover{border-color:var(--brand);background:var(--brand-soft)}
+.card b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.card span{color:var(--muted);font-size:13.5px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;background:var(--soft)}
+footer.site p{font-size:13.5px;margin:0 0 8px}
+footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
+footer.site a:hover{color:var(--brand)}
+.footlinks{display:flex;gap:14px;flex-wrap:wrap}
+.skip{position:absolute;left:-9999px}
+
+[hidden]{display:none!important}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 8px}
+.hub-grid .card{padding:16px}
+.hub-hero{padding:18px 0 6px}
+.hub-hero h1{font-size:38px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:0 6px 6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font-size:20px;color:var(--ink)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.byline{font-size:13.5px;color:var(--muted);margin:-4px 0 16px}
+textarea.embed-code{width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #d1d5db;border-radius:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmyads.com/"}, {"@type": "ListItem", "position": 2, "name": "Break-Even ROAS Calculator", "item": "https://calcmyads.com/break-even-roas-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Break-Even ROAS Calculator", "url": "https://calcmyads.com/break-even-roas-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "CalcMyAds", "url": "https://calcmyads.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is break-even ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "The return on ad spend at which ad-driven gross profit exactly covers ad cost. It equals 1 divided by your profit margin before advertising."}}, {"@type": "Question", "name": "How do I calculate break-even ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract product cost, shipping, fees and returns from your average order value, divide by the order value to get your margin, then divide 1 by that margin."}}, {"@type": "Question", "name": "What is a good ROAS for ecommerce?", "acceptedAnswer": {"@type": "Answer", "text": "Any ROAS comfortably above your break-even. For a 50% margin, break-even is 2.0x, so 2.5x to 3x leaves healthy profit."}}, {"@type": "Question", "name": "What is the difference between break-even ROAS and break-even CPA?", "acceptedAnswer": {"@type": "Answer", "text": "They describe the same point. Break-even CPA is the contribution per order in dollars; break-even ROAS is order value divided by that amount."}}, {"@type": "Question", "name": "Should I include fixed costs?", "acceptedAnswer": {"@type": "Answer", "text": "Break-even ROAS normally uses variable costs per order. Cover fixed costs such as salaries and software by setting your target ROAS above break-even."}}]}</script>
+<script src="analytics.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/">Calc<span>MyAds</span></a><nav class="main" aria-label="Main"><a href="cpm-calculator.html">CPM</a><a href="cpc-calculator.html">CPC</a><a href="roas-calculator.html">ROAS</a><a href="roi-calculator.html">ROI</a><a href="youtube-rpm-calculator.html">YouTube RPM</a><a href="cpm-benchmarks.html">Benchmarks</a><a href="/">All calculators</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">Profitability</p>
+<h1>Break-Even ROAS Calculator</h1>
+<p class="lead">Every store has a ROAS below which ads lose money. Find yours from real unit costs &mdash; then set targets that actually produce profit.</p>
+<div class="answer"><p><b>Quick answer:</b> break-even ROAS = 1 &divide; profit margin before ad spend. A $60 product with $18 cost, $6 shipping, 3% payment fees and 5% returns keeps about $31.20 per order &mdash; a 52% margin and a <b>break-even ROAS of 1.92x</b>. Your maximum CPA is that $31.20.</p></div>
+<section class="calc">
+  <h2>Calculate break-even ROAS</h2>
+  <p class="hint" style="margin-bottom:14px">Use per-order averages. Include everything you pay for each order except the ads themselves.</p>
+  <div class="grid"><div id="w-price"><label for="price">Average order value (USD)</label><input id="price" type="number" inputmode="decimal" min="0" step="any" placeholder="60"><div class="hint">What the customer pays, excluding sales tax.</div></div><div id="w-cogs"><label for="cogs">Product cost per order (USD)</label><input id="cogs" type="number" inputmode="decimal" min="0" step="any" placeholder="18"><div class="hint">Manufacturing or wholesale cost.</div></div><div id="w-ship"><label for="ship">Shipping & fulfilment per order (USD)</label><input id="ship" type="number" inputmode="decimal" min="0" step="any" placeholder="6"><div class="hint">Postage, packaging, pick & pack.</div></div><div id="w-fees"><label for="fees">Payment & platform fees (%)</label><input id="fees" type="number" inputmode="decimal" min="0" step="any" placeholder="3"><div class="hint">Stripe, PayPal, Shopify, marketplace fees.</div></div><div id="w-ret"><label for="ret">Returns & refunds (% of revenue)</label><input id="ret" type="number" inputmode="decimal" min="0" step="any" placeholder="5"><div class="hint">Lost revenue from returns.</div></div><div id="w-target"><label for="target">Target profit margin after ads (%, optional)</label><input id="target" type="number" inputmode="decimal" min="0" step="any" placeholder="15"><div class="hint">For a profitable target ROAS.</div></div></div>
+  <div class="result" role="status" aria-live="polite">
+    <p class="sub">Result</p>
+    <div class="big" id="out">&mdash;</div>
+    <p class="sub" id="sub">Enter your numbers to calculate.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <p style="margin:14px 0 0"><button type="button" id="reset">Reset</button></p>
+</section>
+<h2>The formula</h2>
+<div class="formula">Contribution per order = AOV &minus; product cost &minus; shipping &minus; (AOV &times; fees%) &minus; (AOV &times; returns%)<br>Margin = contribution &divide; AOV<br>Break-even ROAS = 1 &divide; margin<br>Maximum CPA = contribution per order</div>
+<p>At break-even ROAS, every dollar of ad spend returns exactly enough gross profit to pay for itself. Above it, each order adds profit; below it, each order loses money even though the dashboard may show "positive" ROAS.</p>
+
+<h2>Break-even ROAS by margin</h2>
+<div class="tw"><table><thead><tr><th>Margin before ads</th><th>Break-even ROAS</th><th>Target for 15% net profit</th></tr></thead><tbody>
+<tr><td>25%</td><td>4.00x</td><td>10.00x</td></tr>
+<tr><td>35%</td><td>2.86x</td><td>5.00x</td></tr>
+<tr><td>50%</td><td>2.00x</td><td>2.86x</td></tr>
+<tr><td>65%</td><td>1.54x</td><td>2.00x</td></tr>
+<tr><td>80%</td><td>1.25x</td><td>1.54x</td></tr>
+</tbody></table></div>
+<p>The target column uses <code>1 &divide; (margin &minus; target profit)</code>: to keep 15% of revenue as profit, ad spend can only consume the margin left after that 15%.</p>
+
+<h2>Why break-even ROAS matters more than "good ROAS"</h2>
+<p>Advice like "aim for 3x ROAS" is meaningless without your margin. A dropshipping store with a 25% margin loses money at 3x; a digital product with an 85% margin is extremely profitable at 1.5x. Set campaign targets from your own break-even, add a buffer for fixed costs, and judge every campaign against it.</p>
+<h3>Things that quietly raise break-even</h3>
+<ul>
+<li><b>Free shipping</b> promotions that you absorb.</li>
+<li><b>Discount codes</b> &mdash; a 20% code on a 50% margin product cuts margin to 37.5% and raises break-even from 2.0x to 2.67x.</li>
+<li><b>High return rates</b> in apparel and footwear.</li>
+<li><b>Currency conversion and cross-border fees.</b></li>
+</ul>
+<p>Lifetime value changes the picture: if customers reorder, you can accept a first-order ROAS below break-even. Model it with the <a href="ltv-calculator.html">LTV calculator</a> and the <a href="cac-calculator.html">CAC calculator</a>, then check live results in the <a href="roas-calculator.html">ROAS calculator</a>.</p>
+<p class="note">Run a website or blog? <a href="embed.html">Embed this calculator free</a> on your own pages.</p>
+<h2>Frequently asked questions</h2>
+<div class="faq"><h3>What is break-even ROAS?</h3><p>The return on ad spend at which ad-driven gross profit exactly covers ad cost. It equals 1 divided by your profit margin before advertising.</p></div>
+<div class="faq"><h3>How do I calculate break-even ROAS?</h3><p>Subtract product cost, shipping, fees and returns from your average order value, divide by the order value to get your margin, then divide 1 by that margin.</p></div>
+<div class="faq"><h3>What is a good ROAS for ecommerce?</h3><p>Any ROAS comfortably above your break-even. For a 50% margin, break-even is 2.0x, so 2.5x to 3x leaves healthy profit.</p></div>
+<div class="faq"><h3>What is the difference between break-even ROAS and break-even CPA?</h3><p>They describe the same point. Break-even CPA is the contribution per order in dollars; break-even ROAS is order value divided by that amount.</p></div>
+<div class="faq"><h3>Should I include fixed costs?</h3><p>Break-even ROAS normally uses variable costs per order. Cover fixed costs such as salaries and software by setting your target ROAS above break-even.</p></div>
+<script>
+(function(){
+ var g=function(i){return document.getElementById(i)};
+ function v(id){var x=parseFloat(g(id).value);return isFinite(x)&&x>=0?x:null}
+ function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+ function kp(a){return a.map(function(x){return '<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')}
+ function run(){
+  var p=v('price'),c=v('cogs')||0,s=v('ship')||0,f=v('fees')||0,r=v('ret')||0,t=v('target'),o='\u2014',sub='Enter average order value and costs.',k='';
+  if(p){var contrib=p-c-s-p*f/100-p*r/100,m=contrib/p;
+   if(m<=0){o='Not profitable';sub='Costs exceed the order value before any ad spend ('+usd(contrib)+' per order).'}
+   else{o=(1/m).toFixed(2)+'x break-even ROAS';sub='Margin before ads: '+(m*100).toFixed(1)+'% \u00b7 contribution '+usd(contrib)+' per order';
+    var arr=[[usd(contrib),'maximum CPA (break-even)'],[(m*100).toFixed(1)+'%','margin before ad spend']];
+    if(t!==null&&t>0){if(m*100>t){arr.push([(1/(m-t/100)).toFixed(2)+'x','target ROAS for '+t+'% net profit']);arr.push([usd(contrib-p*t/100),'target CPA'])}else arr.push(['\u2014',t+'% profit is above your margin'])}
+    k=kp(arr)}
+   if(window.cmaTrack)window.cmaTrack('calculator_complete',{calculator_type:'break_even_roas'})}
+  g('out').textContent=o;g('sub').textContent=sub;g('kpis').innerHTML=k;
+ }
+ document.querySelectorAll('.calc input').forEach(function(el){el.addEventListener('input',run)});
+ g('reset').addEventListener('click',function(){document.querySelectorAll('.calc input').forEach(function(i){i.value=''});run()});
+ run();
+})();
+</script>
+<h2>Related calculators</h2><div class="cards"><a class="card" href="roas-calculator.html"><b>ROAS Calculator</b><span>return on ad spend</span></a><a class="card" href="roi-calculator.html"><b>Marketing ROI Calculator</b><span>net return on marketing</span></a><a class="card" href="cac-calculator.html"><b>CAC Calculator</b><span>customer acquisition cost & payback</span></a><a class="card" href="ltv-calculator.html"><b>LTV Calculator</b><span>customer lifetime value & LTV:CAC</span></a><a class="card" href="cpm-calculator.html"><b>CPM Calculator</b><span>cost per 1,000 impressions</span></a><a class="card" href="ad-cost-calculator.html"><b>Ad Cost Calculator</b><span>campaign cost from CPM</span></a></div>
+</main>
+<footer class="site"><div class="wrap"><div class="footlinks"><a href="cpm-calculator.html">CPM Calculator</a><a href="ad-cost-calculator.html">Ad Cost Calculator</a><a href="impressions-calculator.html">Impressions Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="tiktok-ad-cost-calculator.html">TikTok Ad Cost Calculator</a><a href="roas-calculator.html">ROAS Calculator</a><a href="break-even-roas-calculator.html">Break-Even ROAS Calculator</a><a href="roi-calculator.html">Marketing ROI Calculator</a><a href="cac-calculator.html">CAC Calculator</a><a href="ltv-calculator.html">LTV Calculator</a><a href="ad-spend-calculator-for-squarespace.html">Ad Budget for Squarespace</a><a href="ad-spend-calculator-for-wordpress.html">Ad Budget for WordPress</a><a href="youtube-rpm-calculator.html">YouTube RPM Calculator</a><a href="youtube-shorts-earnings-calculator.html">YouTube Shorts Earnings</a><a href="ecpm-calculator.html">eCPM Calculator</a><a href="cpm-benchmarks.html">CPM benchmarks</a><a href="cpm-vs-cpc.html">CPM vs CPC</a><a href="embed.html">Free calculator widget</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p style="margin-top:14px">CalcMyAds is a free set of advertising, marketing and creator calculators. Calculations run in your browser and your numbers are never uploaded.</p><p>Results are planning estimates, not financial advice or a performance guarantee.</p></div></footer>
+</body>
+</html>

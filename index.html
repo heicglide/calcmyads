@@ -2,25 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H9NFYK0LDX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-H9NFYK0LDX');
-</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CPM Calculator — Cost Per 1,000 Impressions (Free, 2026 Benchmarks)</title>
-<meta name="description" content="Free CPM calculator: work out cost per 1,000 impressions, or solve for campaign cost and impressions. Includes 2026 CPM benchmark ranges by platform.">
-<link rel="canonical" href="https://calcmyads.com/index.html">
+<title>CalcMyAds — Free Advertising &amp; Marketing Calculators (CPM, ROAS, RPM)</title>
+<meta name="description" content="Free advertising calculators for marketers, ecommerce brands and creators: CPM, CPC, CTR, ROAS, break-even ROAS, CAC, LTV, YouTube RPM and TikTok ad cost. No signup.">
+<link rel="canonical" href="https://calcmyads.com/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CPM Calculator — Cost Per 1,000 Impressions (Free, 2026 Benchmarks)">
-<meta property="og:description" content="Free CPM calculator: work out cost per 1,000 impressions, or solve for campaign cost and impressions. Includes 2026 CPM benchmark ranges by platform.">
-<meta property="og:url" content="https://calcmyads.com/index.html">
+<meta property="og:title" content="CalcMyAds — Free Advertising &amp; Marketing Calculators (CPM, ROAS, RPM)">
+<meta property="og:description" content="Free advertising calculators for marketers, ecommerce brands and creators: CPM, CPC, CTR, ROAS, break-even ROAS, CAC, LTV, YouTube RPM and TikTok ad cost. No signup.">
+<meta property="og:url" content="https://calcmyads.com/">
 <meta property="og:site_name" content="CalcMyAds">
 <meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{
   --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
@@ -90,155 +83,63 @@ footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
 footer.site a:hover{color:var(--brand)}
 .footlinks{display:flex;gap:14px;flex-wrap:wrap}
 .skip{position:absolute;left:-9999px}
+
+[hidden]{display:none!important}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 8px}
+.hub-grid .card{padding:16px}
+.hub-hero{padding:18px 0 6px}
+.hub-hero h1{font-size:38px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:0 6px 6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font-size:20px;color:var(--ink)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.byline{font-size:13.5px;color:var(--muted);margin:-4px 0 16px}
+textarea.embed-code{width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #d1d5db;border-radius:8px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmyads.com/"}, {"@type": "ListItem", "position": 2, "name": "CPM Calculator", "item": "https://calcmyads.com/index.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CPM Calculator", "url": "https://calcmyads.com/index.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "description": "Free CPM calculator that computes cost per 1,000 ad impressions, campaign cost or impressions with the formula shown.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "CalcMyAds", "url": "https://calcmyads.com/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate CPM?", "acceptedAnswer": {"@type": "Answer", "text": "Divide total campaign cost by total impressions, then multiply by 1,000. A $600 campaign with 50,000 impressions is ($600 / 50,000) x 1,000 = $12 CPM."}}, {"@type": "Question", "name": "Is a $5 CPM good?", "acceptedAnswer": {"@type": "Answer", "text": "It is cheap for US social and display inventory, and it usually means broad targeting on low-cost placements. Whether it is good depends on what those impressions did: compare CTR, conversion rate and cost per acquisition before calling it a win."}}, {"@type": "Question", "name": "Is CPM the same as cost per click?", "acceptedAnswer": {"@type": "Answer", "text": "No. CPM prices 1,000 impressions; CPC prices one click. Use the CPC calculator to compare them, or convert CPC to an effective CPM with CPC x CTR% x 10."}}, {"@type": "Question", "name": "What is the difference between CPM and RPM?", "acceptedAnswer": {"@type": "Answer", "text": "CPM is what an advertiser pays per 1,000 impressions. RPM (revenue per mille) is what a publisher earns per 1,000 pageviews or impressions after the ad platform's share. RPM is always lower than the CPM the advertiser was charged."}}, {"@type": "Question", "name": "Why did my CPM go up without any changes?", "acceptedAnswer": {"@type": "Answer", "text": "The three usual causes are seasonality (Q4 and election periods), audience fatigue from repeated impressions, and increased competition from other advertisers bidding for the same inventory. Check frequency and the date range first."}}, {"@type": "Question", "name": "Does CPM include platform fees and taxes?", "acceptedAnswer": {"@type": "Answer", "text": "Platforms normally report media cost before agency fees, taxes and any third-party verification charges. Add those in before you compare a platform's reported CPM with your invoice."}}, {"@type": "Question", "name": "Can I use this CPM calculator for any currency?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The formula is currency-neutral as long as the cost and CPM are entered in the same currency. The USD label is only the default."}}, {"@type": "Question", "name": "How many impressions should I buy to test a campaign?", "acceptedAnswer": {"@type": "Answer", "text": "Enough to reach your audience a few times without overspending: for a small US test, 50,000-100,000 impressions at your expected CPM is a reasonable first read, then scale only if cost per result holds."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these calculators free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every calculator is free, has no usage limits and needs no account."}}, {"@type": "Question", "name": "Is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. Calculations run in your browser. The numbers you enter are not sent to our servers or to analytics."}}, {"@type": "Question", "name": "Which calculator should I start with?", "acceptedAnswer": {"@type": "Answer", "text": "If you run ads for a store, start with break-even ROAS. If you buy media, start with CPM. If you are a YouTube creator, start with the YouTube RPM calculator."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CalcMyAds", "url": "https://calcmyads.com/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://calcmyads.com/cpm-calculator.html", "name": "CPM Calculator"}, {"@type": "ListItem", "position": 2, "url": "https://calcmyads.com/ad-cost-calculator.html", "name": "Ad Cost Calculator"}, {"@type": "ListItem", "position": 3, "url": "https://calcmyads.com/impressions-calculator.html", "name": "Impressions Calculator"}, {"@type": "ListItem", "position": 4, "url": "https://calcmyads.com/cpc-calculator.html", "name": "CPC Calculator"}, {"@type": "ListItem", "position": 5, "url": "https://calcmyads.com/ctr-calculator.html", "name": "CTR Calculator"}, {"@type": "ListItem", "position": 6, "url": "https://calcmyads.com/tiktok-ad-cost-calculator.html", "name": "TikTok Ad Cost Calculator"}, {"@type": "ListItem", "position": 7, "url": "https://calcmyads.com/roas-calculator.html", "name": "ROAS Calculator"}, {"@type": "ListItem", "position": 8, "url": "https://calcmyads.com/break-even-roas-calculator.html", "name": "Break-Even ROAS Calculator"}, {"@type": "ListItem", "position": 9, "url": "https://calcmyads.com/roi-calculator.html", "name": "Marketing ROI Calculator"}, {"@type": "ListItem", "position": 10, "url": "https://calcmyads.com/cac-calculator.html", "name": "CAC Calculator"}, {"@type": "ListItem", "position": 11, "url": "https://calcmyads.com/ltv-calculator.html", "name": "LTV Calculator"}, {"@type": "ListItem", "position": 12, "url": "https://calcmyads.com/ad-spend-calculator-for-squarespace.html", "name": "Ad Budget for Squarespace"}, {"@type": "ListItem", "position": 13, "url": "https://calcmyads.com/ad-spend-calculator-for-wordpress.html", "name": "Ad Budget for WordPress"}, {"@type": "ListItem", "position": 14, "url": "https://calcmyads.com/youtube-rpm-calculator.html", "name": "YouTube RPM Calculator"}, {"@type": "ListItem", "position": 15, "url": "https://calcmyads.com/youtube-shorts-earnings-calculator.html", "name": "YouTube Shorts Earnings"}, {"@type": "ListItem", "position": 16, "url": "https://calcmyads.com/ecpm-calculator.html", "name": "eCPM Calculator"}]}</script>
+<script src="analytics.js" defer></script>
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="index.html">Calc<span>MyAds</span></a><nav class="main" aria-label="Main"><a href="index.html" aria-current="page">CPM</a><a href="cpc-calculator.html">CPC</a><a href="ctr-calculator.html">CTR</a><a href="roas-calculator.html">ROAS</a><a href="roi-calculator.html">ROI</a><a href="cpm-benchmarks.html">Benchmarks</a><a href="guides.html">Guides</a></nav></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="/">Calc<span>MyAds</span></a><nav class="main" aria-label="Main"><a href="cpm-calculator.html">CPM</a><a href="cpc-calculator.html">CPC</a><a href="roas-calculator.html">ROAS</a><a href="roi-calculator.html">ROI</a><a href="youtube-rpm-calculator.html">YouTube RPM</a><a href="cpm-benchmarks.html">Benchmarks</a><a href="/" aria-current="page">All calculators</a></nav></div></header>
 <main class="wrap">
-
-<p class="eyebrow">Advertising efficiency</p>
-<h1>CPM Calculator</h1>
-<p class="lead">Work out cost per 1,000 impressions, or solve for campaign cost or impressions, with the formula shown for every result.</p>
-
-<div class="answer"><p><b>Quick answer:</b> CPM = (campaign cost &divide; impressions) &times; 1,000. A campaign that spends $600 to deliver 50,000 impressions has a $12 CPM.</p></div>
-
-<section class="calc">
-  <h2>Calculate CPM</h2>
-  <p class="hint" style="margin-bottom:14px">Fill in two values. USD is the default currency &mdash; the formula works with any currency as long as both amounts match.</p>
-  <div class="grid">
-    <div>
-      <label for="mode">I want to calculate</label>
-      <select id="mode">
-        <option value="cpm">CPM (cost per 1,000 impressions)</option>
-        <option value="cost">Campaign cost</option>
-        <option value="impr">Impressions</option>
-      </select>
-    </div>
-    <div>
-      <label for="cost">Campaign cost (USD)</label>
-      <input id="cost" type="number" inputmode="decimal" min="0" step="any" placeholder="600">
-    </div>
-    <div>
-      <label for="impr">Impressions</label>
-      <input id="impr" type="number" inputmode="decimal" min="0" step="any" placeholder="50000">
-    </div>
-    <div>
-      <label for="cpm">CPM (USD)</label>
-      <input id="cpm" type="number" inputmode="decimal" min="0" step="any" placeholder="12">
-    </div>
-  </div>
-  <div class="result" role="status" aria-live="polite">
-    <p class="sub" id="outlabel">Result</p>
-    <div class="big" id="out">&mdash;</div>
-    <p class="sub" id="sub">Enter two values to solve the third.</p>
-  </div>
-  <p style="margin:14px 0 0"><button type="button" id="reset">Reset</button></p>
-</section>
-
-<h2>What is CPM?</h2>
-<p>CPM stands for <b>cost per mille</b> &mdash; Latin for thousand. It is the price of 1,000 ad impressions, and it is the standard way media buyers compare the cost of reaching an audience across platforms, placements and formats.</p>
-<p>Two things make CPM useful:</p>
+<div class="hub-hero">
+<p class="eyebrow">Free calculators &middot; no signup</p>
+<h1>Advertising &amp; marketing calculators that answer the real question: is it profitable?</h1>
+<p class="lead">16 free calculators for media buyers, ecommerce brands, publishers and YouTube creators. Every calculation runs in your browser &mdash; your numbers are never uploaded.</p>
+<p><span class="pill">CPM &amp; CPC</span><span class="pill">ROAS &amp; break-even</span><span class="pill">CAC &amp; LTV</span><span class="pill">YouTube RPM</span><span class="pill">TikTok ads</span></p>
+</div>
+<div class="answer"><p><b>Most used:</b> <a href="cpm-calculator.html">CPM calculator</a> for media costs, <a href="break-even-roas-calculator.html">break-even ROAS</a> to know your profit line, and the <a href="youtube-rpm-calculator.html">YouTube RPM calculator</a> to estimate channel earnings.</p></div>
+<h2 id="all-tools">Media buying</h2>
+<p>Plan budgets and compare ad prices across platforms.</p>
+<div class="hub-grid"><a class="card" href="cpm-calculator.html"><b>CPM Calculator</b><span>cost per 1,000 impressions</span></a><a class="card" href="ad-cost-calculator.html"><b>Ad Cost Calculator</b><span>campaign cost from CPM</span></a><a class="card" href="impressions-calculator.html"><b>Impressions Calculator</b><span>impressions your budget buys</span></a><a class="card" href="cpc-calculator.html"><b>CPC Calculator</b><span>cost per click and CPA</span></a><a class="card" href="ctr-calculator.html"><b>CTR Calculator</b><span>click-through rate</span></a><a class="card" href="tiktok-ad-cost-calculator.html"><b>TikTok Ad Cost Calculator</b><span>reach, clicks and CPA on TikTok</span></a></div>
+<h2>Profitability</h2>
+<p>Know whether your ads make money &mdash; not just whether they get clicks.</p>
+<div class="hub-grid"><a class="card" href="roas-calculator.html"><b>ROAS Calculator</b><span>return on ad spend</span></a><a class="card" href="break-even-roas-calculator.html"><b>Break-Even ROAS Calculator</b><span>the ROAS you need to profit</span></a><a class="card" href="roi-calculator.html"><b>Marketing ROI Calculator</b><span>net return on marketing</span></a><a class="card" href="cac-calculator.html"><b>CAC Calculator</b><span>customer acquisition cost & payback</span></a><a class="card" href="ltv-calculator.html"><b>LTV Calculator</b><span>customer lifetime value & LTV:CAC</span></a></div>
+<h2>Budget planning</h2>
+<div class="hub-grid"><a class="card" href="ad-spend-calculator-for-squarespace.html"><b>Ad Budget for Squarespace</b><span>budget from a revenue goal</span></a><a class="card" href="ad-spend-calculator-for-wordpress.html"><b>Ad Budget for WordPress</b><span>WooCommerce and blog budgets</span></a></div>
+<h2>Creators &amp; publishers</h2>
+<p>Estimate YouTube, Shorts and website ad income.</p>
+<div class="hub-grid"><a class="card" href="youtube-rpm-calculator.html"><b>YouTube RPM Calculator</b><span>YouTube earnings from views</span></a><a class="card" href="youtube-shorts-earnings-calculator.html"><b>YouTube Shorts Earnings</b><span>estimate Shorts revenue</span></a><a class="card" href="ecpm-calculator.html"><b>eCPM Calculator</b><span>publisher earnings per 1,000</span></a></div>
+<h2>Data &amp; guides</h2>
+<div class="hub-grid"><a class="card" href="cpm-benchmarks.html"><b>CPM Benchmarks 2026</b><span>CPM, CTR and ROAS ranges by platform</span></a><a class="card" href="cpm-vs-cpc.html"><b>CPM vs CPC</b><span>which bidding model to choose</span></a><a class="card" href="guides.html"><b>All guides</b><span>formulas and how-tos</span></a><a class="card" href="embed.html"><b>Free calculator widget</b><span>embed a calculator on your site</span></a></div>
+<h2>Why CalcMyAds</h2>
 <ul>
-  <li><b>It is platform-neutral.</b> A $9 CPM on Meta and a $9 CPM on TikTok cost the same to reach 1,000 feeds, whatever the bidding system behind them.</li>
-  <li><b>It prices reach, not clicks.</b> CPM tells you what awareness costs. It says nothing about whether anyone clicked, converted or bought.</li>
-</ul>
-<p>If you buy on a cost-per-click basis, you can still convert your results into an effective CPM: <code>effective CPM = CPC &times; CTR% &times; 10</code>. A $2.00 CPC at a 5% CTR is an effective $100 CPM &mdash; which is why search traffic is priced very differently from display inventory.</p>
-
-<h2>How to calculate CPM</h2>
-<div class="formula">CPM = (campaign cost &divide; impressions) &times; 1,000</div>
-<p>Three worked examples, all in USD:</p>
-<table>
-  <thead><tr><th>Campaign</th><th>Cost</th><th>Impressions</th><th>Calculation</th><th>CPM</th></tr></thead>
-  <tbody>
-    <tr><td>Awareness test</td><td class="num">$600</td><td class="num">50,000</td><td>($600 &divide; 50,000) &times; 1,000</td><td class="num">$12.00</td></tr>
-    <tr><td>Reach campaign</td><td class="num">$2,500</td><td class="num">400,000</td><td>($2,500 &divide; 400,000) &times; 1,000</td><td class="num">$6.25</td></tr>
-    <tr><td>Premium placement</td><td class="num">$18,000</td><td class="num">1,200,000</td><td>($18,000 &divide; 1,200,000) &times; 1,000</td><td class="num">$15.00</td></tr>
-  </tbody>
-</table>
-<p>Rearranging the same formula answers the two planning questions that come up most often:</p>
-<ul>
-  <li><b>What will it cost?</b> <code>cost = CPM &times; impressions &divide; 1,000</code> &mdash; try the <a href="ad-cost-calculator.html">ad cost calculator</a>.</li>
-  <li><b>How many impressions will I get?</b> <code>impressions = budget &divide; CPM &times; 1,000</code> &mdash; try the <a href="impressions-calculator.html">impressions calculator</a>.</li>
-</ul>
-
-<h2>What is a good CPM in 2026?</h2>
-<p>There is no single good number. CPM is set by auction competition, audience size, placement, format, season and country. US inventory costs more than almost anywhere else because advertiser demand is highest there. Reported ranges from 2026 industry benchmark studies:</p>
-<table>
-  <thead><tr><th>Platform</th><th>Typical CPM range (US)</th><th>What drives it</th></tr></thead>
-  <tbody>
-    <tr><td>Meta (Facebook + Instagram)</td><td class="num">~$5&ndash;$14</td><td>Broad reach is cheap; narrow retargeting and finance/insurance verticals are expensive</td></tr>
-    <tr><td>TikTok</td><td class="num">~$4&ndash;$16</td><td>Reach and ecommerce campaigns sit at the low end, conversion-optimised campaigns at the high end</td></tr>
-    <tr><td>Google Display &amp; YouTube</td><td class="num">~$2&ndash;$12</td><td>Display inventory is the cheapest in digital; in-stream video costs more</td></tr>
-    <tr><td>LinkedIn</td><td class="num">~$30&ndash;$100</td><td>Professional targeting and a small, valuable B2B audience</td></tr>
-    <tr><td>Google Search</td><td class="num">n/a &mdash; CPC pricing</td><td>Use the effective-CPM formula above to compare it with the rest</td></tr>
-  </tbody>
-</table>
-<p class="note"><b>Treat these as ranges, not targets.</b> Q4 costs 20&ndash;30% more than the annual average in most US verticals because every advertiser competes for the same holiday inventory. Your own account history is always the better benchmark: compare this month's CPM with the same campaign last month before you conclude anything.</p>
-
-<h3>CPM vs viewable CPM (vCPM)</h3>
-<p>A cheap CPM is worthless if nobody sees the ad. Viewability is the share of impressions that actually met the viewability standard (roughly half the pixels for one second in display, two seconds in video). The cost of a <i>seen</i> impression is:</p>
-<div class="formula">vCPM = CPM &divide; viewability rate</div>
-<p>An $8 CPM at 50% viewability is really a $16 CPM on impressions a human could see. A $12 CPM at 70% viewability is $17.14 &mdash; close enough that the cheaper headline number is not automatically the better buy.</p>
-
-<h2>How to lower your CPM</h2>
-<ol>
-  <li><b>Broaden the audience.</b> Tiny audiences force the auction to reuse the same people, and the platform charges more per impression. Let the algorithm find the buyers before you narrow.</li>
-  <li><b>Refresh creative.</b> Frequency is the most common cause of a rising CPM: once your audience has seen the same ad five times, engagement falls and the auction price climbs.</li>
-  <li><b>Change placement.</b> Feed and Reels placements usually beat in-app and audience-network inventory on cost and quality.</li>
-  <li><b>Test objective.</b> Reach-optimised campaigns buy impressions cheaply; conversion-optimised campaigns pay more per impression but usually deliver a lower cost per acquisition.</li>
-  <li><b>Move budget out of Q4 peaks</b> if your offer is not seasonal. January inventory in the US is materially cheaper.</li>
-  <li><b>Fix the landing page, not just the bid.</b> A CPM that looks high is often a relevance problem: weak creative, a mismatched offer, or slow page speed raises the platform's predicted cost of showing your ad.</li>
-</ol>
-
-<h2>Three mistakes to avoid</h2>
-<ul>
-  <li><b>Optimising CPM for its own sake.</b> The lowest CPM is usually junk inventory nobody else wanted. Judge CPM alongside CTR, conversion rate and cost per acquisition.</li>
-  <li><b>Comparing CPM across platforms without checking the metric.</b> Some platforms report CPM on impressions served, others on impressions that met a viewability threshold, and some include or exclude fees and taxes.</li>
-  <li><b>Forgetting the currency.</b> A $4 CPM in a low-cost market is not comparable to a $4 CPM in the US &mdash; the audience and the purchasing power are different. Keep one currency in the calculator.</li>
+<li><b>Profit-first.</b> Most calculators stop at ROAS. Ours connect ROAS to margin, CAC and lifetime value so you can see whether growth is actually profitable.</li>
+<li><b>Private.</b> Calculations run locally in your browser. We never see your revenue, budgets or channel numbers.</li>
+<li><b>Explained.</b> Every calculator shows its formula, worked examples and current benchmark ranges, so you can check the maths yourself.</li>
+<li><b>Free to embed.</b> Bloggers, agencies and course creators can <a href="embed.html">add our calculators to their own pages</a> at no cost.</li>
 </ul>
 
 <h2>Frequently asked questions</h2>
-<div class="faq"><h3>How do I calculate CPM?</h3><p>Divide total campaign cost by total impressions, then multiply by 1,000. A $600 campaign with 50,000 impressions is ($600 &divide; 50,000) &times; 1,000 = $12 CPM.</p></div>
-<div class="faq"><h3>Is a $5 CPM good?</h3><p>It is cheap for US social and display inventory, and it usually means broad targeting on low-cost placements. Whether it is good depends on what those impressions did: compare CTR, conversion rate and cost per acquisition before calling it a win.</p></div>
-<div class="faq"><h3>Is CPM the same as cost per click?</h3><p>No. CPM prices 1,000 impressions; CPC prices one click. Use the <a href="cpc-calculator.html">CPC calculator</a> to compare them, or convert CPC to an effective CPM with CPC &times; CTR% &times; 10.</p></div>
-<div class="faq"><h3>What is the difference between CPM and RPM?</h3><p>CPM is what an advertiser pays per 1,000 impressions. RPM (revenue per mille) is what a publisher earns per 1,000 pageviews or impressions after the ad platform's share. RPM is always lower than the CPM the advertiser was charged.</p></div>
-<div class="faq"><h3>Why did my CPM go up without any changes?</h3><p>The three usual causes are seasonality (Q4 and election periods), audience fatigue from repeated impressions, and increased competition from other advertisers bidding for the same inventory. Check frequency and the date range first.</p></div>
-<div class="faq"><h3>Does CPM include platform fees and taxes?</h3><p>Platforms normally report media cost before agency fees, taxes and any third-party verification charges. Add those in before you compare a platform's reported CPM with your invoice.</p></div>
-<div class="faq"><h3>Can I use this CPM calculator for any currency?</h3><p>Yes. The formula is currency-neutral as long as the cost and CPM are entered in the same currency. The USD label is only the default.</p></div>
-<div class="faq"><h3>How many impressions should I buy to test a campaign?</h3><p>Enough to reach your audience a few times without overspending: for a small US test, 50,000&ndash;100,000 impressions at your expected CPM is a reasonable first read, then scale only if cost per result holds.</p></div>
+<div class="faq"><h3>Are these calculators free?</h3><p>Yes. Every calculator is free, has no usage limits and needs no account.</p></div>
+<div class="faq"><h3>Is my data stored?</h3><p>No. Calculations run in your browser. The numbers you enter are not sent to our servers or to analytics.</p></div>
+<div class="faq"><h3>Which calculator should I start with?</h3><p>If you run ads for a store, start with break-even ROAS. If you buy media, start with CPM. If you are a YouTube creator, start with the YouTube RPM calculator.</p></div>
 
-<h2>Sources</h2>
-<p class="note">Benchmark ranges above summarise publicly reported 2026 industry studies, including WordStream's Google Ads benchmarks, Hootsuite's social media advertising cost reporting, and published Meta and TikTok CPM benchmark studies. Figures vary by vertical, objective and quarter; use them as context for your own account data, not as fixed targets.</p>
 
-<script>
-(function(){
-  var mode=document.getElementById('mode'),out=document.getElementById('out'),sub=document.getElementById('sub');
-  var f={cost:document.getElementById('cost'),impr:document.getElementById('impr'),cpm:document.getElementById('cpm')};
-  function v(el){var x=parseFloat(el.value);return isFinite(x)&&x>=0?x:null;}
-  function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-  function int(x){return x.toLocaleString('en-US',{maximumFractionDigits:0});}
-  function run(){
-    var c=v(f.cost),i=v(f.impr),m=v(f.cpm),r='\u2014',s='Enter two values to solve the third.';
-    if(mode.value==='cpm'&&c!==null&&i!==null&&i>0){r=usd(c/i*1000)+' CPM';s='('+usd(c)+' \u00f7 '+int(i)+' impressions) \u00d7 1,000';}
-    else if(mode.value==='cost'&&m!==null&&i!==null){r=usd(m*i/1000)+' campaign cost';s='('+usd(m)+' \u00d7 '+int(i)+' impressions) \u00f7 1,000';}
-    else if(mode.value==='impr'&&c!==null&&m!==null&&m>0){r=int(c/m*1000)+' impressions';s='('+usd(c)+' \u00f7 '+usd(m)+') \u00d7 1,000';}
-    out.innerHTML=r;sub.textContent=s;
-  }
-  ['input','change'].forEach(function(ev){
-    [f.cost,f.impr,f.cpm,mode].forEach(function(el){el.addEventListener(ev,run);});
-  });
-  document.getElementById('reset').addEventListener('click',function(){
-    f.cost.value='';f.impr.value='';f.cpm.value='';mode.value='cpm';run();
-  });
-  run();
-})();
-</script>
-
-<h2>Related calculators</h2><div class="cards"><a class="card" href="ad-cost-calculator.html"><b>Ad Cost Calculator</b><span>campaign cost from CPM</span></a><a class="card" href="impressions-calculator.html"><b>Impressions Calculator</b><span>impressions from budget</span></a><a class="card" href="roas-calculator.html"><b>ROAS Calculator</b><span>return on ad spend</span></a><a class="card" href="ctr-calculator.html"><b>CTR Calculator</b><span>click-through rate</span></a><a class="card" href="cpc-calculator.html"><b>CPC Calculator</b><span>cost per click</span></a><a class="card" href="ad-spend-calculator-for-squarespace.html"><b>Ad Spend Calculator for Squarespace</b><span>budget for Squarespace stores</span></a><a class="card" href="ad-spend-calculator-for-wordpress.html"><b>Ad Spend Calculator for WordPress</b><span>budget for WordPress sites</span></a><a class="card" href="roi-calculator.html"><b>Marketing ROI Calculator</b><span>net return on ad spend and cost</span></a><a class="card" href="cpm-benchmarks.html"><b>CPM benchmarks 2026</b><span>reported ranges by platform and vertical</span></a></div>
 </main>
-<footer class="site"><div class="wrap"><div class="footlinks"><a href="ad-cost-calculator.html">Ad Cost Calculator</a><a href="impressions-calculator.html">Impressions Calculator</a><a href="roas-calculator.html">ROAS Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ad-spend-calculator-for-squarespace.html">Ad Spend Calculator for Squarespace</a><a href="ad-spend-calculator-for-wordpress.html">Ad Spend Calculator for WordPress</a><a href="roi-calculator.html">Marketing ROI Calculator</a><a href="cpm-benchmarks.html">CPM benchmarks</a><a href="ecpm-calculator.html">eCPM</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><p style="margin-top:14px">CalcMyAds is a free advertising calculator set: CPM, CPC, CTR, ROAS, ad cost and impressions. Calculations run in your browser and your numbers are never uploaded.</p><p>Results are planning estimates, not financial advice or a performance guarantee.</p></div></footer>
+<footer class="site"><div class="wrap"><div class="footlinks"><a href="cpm-calculator.html">CPM Calculator</a><a href="ad-cost-calculator.html">Ad Cost Calculator</a><a href="impressions-calculator.html">Impressions Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="tiktok-ad-cost-calculator.html">TikTok Ad Cost Calculator</a><a href="roas-calculator.html">ROAS Calculator</a><a href="break-even-roas-calculator.html">Break-Even ROAS Calculator</a><a href="roi-calculator.html">Marketing ROI Calculator</a><a href="cac-calculator.html">CAC Calculator</a><a href="ltv-calculator.html">LTV Calculator</a><a href="ad-spend-calculator-for-squarespace.html">Ad Budget for Squarespace</a><a href="ad-spend-calculator-for-wordpress.html">Ad Budget for WordPress</a><a href="youtube-rpm-calculator.html">YouTube RPM Calculator</a><a href="youtube-shorts-earnings-calculator.html">YouTube Shorts Earnings</a><a href="ecpm-calculator.html">eCPM Calculator</a><a href="cpm-benchmarks.html">CPM benchmarks</a><a href="cpm-vs-cpc.html">CPM vs CPC</a><a href="embed.html">Free calculator widget</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p style="margin-top:14px">CalcMyAds is a free set of advertising, marketing and creator calculators. Calculations run in your browser and your numbers are never uploaded.</p><p>Results are planning estimates, not financial advice or a performance guarantee.</p></div></footer>
 </body>
 </html>

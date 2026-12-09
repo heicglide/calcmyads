@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAC Calculator — Customer Acquisition Cost &amp; Payback Period</title>
+<meta name="description" content="Calculate customer acquisition cost (CAC), paid vs blended CAC, CAC payback period and LTV:CAC ratio. Free calculator for ecommerce, SaaS and service businesses.">
+<link rel="canonical" href="https://calcmyads.com/cac-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CAC Calculator — Customer Acquisition Cost &amp; Payback Period">
+<meta property="og:description" content="Calculate customer acquisition cost (CAC), paid vs blended CAC, CAC payback period and LTV:CAC ratio. Free calculator for ecommerce, SaaS and service businesses.">
+<meta property="og:url" content="https://calcmyads.com/cac-calculator.html">
+<meta property="og:site_name" content="CalcMyAds">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
+  --brand:#1d4ed8; --brand-dark:#1e40af; --brand-soft:#eff6ff; --good:#047857;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--brand)}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+nav.main a:hover{color:var(--brand)}
+nav.main a[aria-current="page"]{color:var(--brand)}
+main{padding:28px 0 8px}
+.eyebrow{color:var(--brand);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.3;margin:38px 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 14px;color:var(--muted)}
+p.lead{font-size:18px;color:var(--ink)}
+ul,ol{color:var(--muted);padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+a{color:var(--brand)}
+.answer{border-left:3px solid var(--brand);background:var(--brand-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.answer p{margin:0;color:var(--ink)}
+.calc{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:20px;margin:22px 0}
+.calc h2{margin:0 0 4px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.result{margin-top:16px;border:1px solid #bfdbfe;background:#fff;border-radius:10px;padding:14px 16px}
+.result .big{font-size:30px;font-weight:700;color:var(--brand-dark);line-height:1.15;margin:2px 0 4px}
+.result .sub{font-size:13.5px;color:var(--muted);margin:0}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#9ca3af}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:var(--brand-dark)}
+code{background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formula{background:#111827;color:#f9fafb;border-radius:10px;padding:14px 16px;margin:0 0 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums}
+.faq{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+.faq h3{margin:0 0 6px;font-size:16.5px}
+.faq p{margin:0}
+.note{font-size:13.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;display:block}
+.card:hover{border-color:var(--brand);background:var(--brand-soft)}
+.card b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.card span{color:var(--muted);font-size:13.5px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;background:var(--soft)}
+footer.site p{font-size:13.5px;margin:0 0 8px}
+footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
+footer.site a:hover{color:var(--brand)}
+.footlinks{display:flex;gap:14px;flex-wrap:wrap}
+.skip{position:absolute;left:-9999px}
+
+[hidden]{display:none!important}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 8px}
+.hub-grid .card{padding:16px}
+.hub-hero{padding:18px 0 6px}
+.hub-hero h1{font-size:38px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:0 6px 6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font-size:20px;color:var(--ink)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.byline{font-size:13.5px;color:var(--muted);margin:-4px 0 16px}
+textarea.embed-code{width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #d1d5db;border-radius:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmyads.com/"}, {"@type": "ListItem", "position": 2, "name": "CAC Calculator", "item": "https://calcmyads.com/cac-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Customer Acquisition Cost Calculator", "url": "https://calcmyads.com/cac-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "CalcMyAds", "url": "https://calcmyads.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate customer acquisition cost?", "acceptedAnswer": {"@type": "Answer", "text": "Divide total sales and marketing spend for a period by the number of new customers won in the same period."}}, {"@type": "Question", "name": "What is a good CAC?", "acceptedAnswer": {"@type": "Answer", "text": "There is no universal number. A good CAC is one that is recovered quickly and is at most one third of customer lifetime value (LTV:CAC of 3:1 or better)."}}, {"@type": "Question", "name": "What is the difference between CAC and CPA?", "acceptedAnswer": {"@type": "Answer", "text": "CPA can count any action (a lead, a sign-up, a sale) and usually covers ad spend only. CAC counts new paying customers and often includes all sales and marketing costs."}}, {"@type": "Question", "name": "What is CAC payback period?", "acceptedAnswer": {"@type": "Answer", "text": "The number of months of gross profit from a customer needed to recover what it cost to acquire them."}}, {"@type": "Question", "name": "Should existing customers be included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only count newly acquired customers, otherwise repeat buyers make CAC look artificially low."}}]}</script>
+<script src="analytics.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/">Calc<span>MyAds</span></a><nav class="main" aria-label="Main"><a href="cpm-calculator.html">CPM</a><a href="cpc-calculator.html">CPC</a><a href="roas-calculator.html">ROAS</a><a href="roi-calculator.html">ROI</a><a href="youtube-rpm-calculator.html">YouTube RPM</a><a href="cpm-benchmarks.html">Benchmarks</a><a href="/">All calculators</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">Profitability</p>
+<h1>CAC Calculator</h1>
+<p class="lead">Work out what it really costs to win a customer, how many months it takes to earn that money back, and whether your acquisition is sustainable.</p>
+<div class="answer"><p><b>Quick answer:</b> CAC = total sales and marketing cost &divide; new customers. $20,000 of spend that wins 400 customers is a <b>$50 CAC</b>. If each customer brings $25 a month at a 70% gross margin, payback takes about <b>2.9 months</b>.</p></div>
+<section class="calc">
+  <h2>Calculate CAC and payback</h2>
+  <p class="hint" style="margin-bottom:14px">Use the same period (for example, one month or one quarter) for every input.</p>
+  <div class="grid"><div id="w-ads"><label for="ads">Ad spend (USD)</label><input id="ads" type="number" inputmode="decimal" min="0" step="any" placeholder="15000"><div class="hint">All paid media in the period.</div></div><div id="w-other"><label for="other">Other sales & marketing cost (USD)</label><input id="other" type="number" inputmode="decimal" min="0" step="any" placeholder="5000"><div class="hint">Salaries, tools, agencies, content.</div></div><div id="w-cust"><label for="cust">New customers acquired</label><input id="cust" type="number" inputmode="decimal" min="0" step="any" placeholder="400"></div><div id="w-arpu"><label for="arpu">Revenue per customer per month (USD, optional)</label><input id="arpu" type="number" inputmode="decimal" min="0" step="any" placeholder="25"><div class="hint">For payback period.</div></div><div id="w-gm"><label for="gm">Gross margin (%, optional)</label><input id="gm" type="number" inputmode="decimal" min="0" step="any" placeholder="70"></div><div id="w-ltv"><label for="ltv">Customer lifetime value (USD, optional)</label><input id="ltv" type="number" inputmode="decimal" min="0" step="any" placeholder="300"><div class="hint">For LTV:CAC.</div></div></div>
+  <div class="result" role="status" aria-live="polite">
+    <p class="sub">Result</p>
+    <div class="big" id="out">&mdash;</div>
+    <p class="sub" id="sub">Enter your numbers to calculate.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <p style="margin:14px 0 0"><button type="button" id="reset">Reset</button></p>
+</section>
+<h2>The formulas</h2>
+<div class="formula">Blended CAC = (ad spend + other sales &amp; marketing cost) &divide; new customers<br>Paid CAC = ad spend &divide; new customers<br>CAC payback (months) = CAC &divide; (monthly revenue per customer &times; gross margin)<br>LTV:CAC = lifetime value &divide; CAC</div>
+<p><b>Paid CAC</b> isolates media efficiency. <b>Blended CAC</b> includes the team, tools and content that make acquisition possible, and is the number investors and finance teams care about. Both are useful &mdash; just be consistent.</p>
+
+<h2>Benchmarks: what good looks like</h2>
+<div class="tw"><table><thead><tr><th>Metric</th><th>Healthy</th><th>Warning sign</th></tr></thead><tbody>
+<tr><td>LTV:CAC</td><td>3:1 or higher</td><td>Below 1:1 &mdash; losing money on every customer</td></tr>
+<tr><td>CAC payback (SaaS)</td><td>Under 12 months</td><td>Over 18&ndash;24 months</td></tr>
+<tr><td>CAC payback (ecommerce)</td><td>First order or within 2&ndash;3 orders</td><td>Depends on repeat purchases you have not proven</td></tr>
+</tbody></table></div>
+<p>A very high ratio (above 5:1) can mean you are under-investing in growth: you could spend more to acquire customers and still be profitable.</p>
+
+<h2>How to lower CAC</h2>
+<ul>
+<li><b>Improve conversion rate</b> on landing pages and checkout &mdash; it lowers CAC without touching media prices.</li>
+<li><b>Invest in organic channels</b> such as SEO, YouTube and referrals that compound over time.</li>
+<li><b>Tighten targeting and creative</b> to raise CTR and lower CPC; see the <a href="cpc-calculator.html">CPC calculator</a>.</li>
+<li><b>Raise first-order value</b> with bundles and upsells, so the same CAC pays back faster.</li>
+</ul>
+<p>Need lifetime value? Use the <a href="ltv-calculator.html">LTV calculator</a>, then return here for the ratio.</p>
+<p class="note">Run a website or blog? <a href="embed.html">Embed this calculator free</a> on your own pages.</p>
+<h2>Frequently asked questions</h2>
+<div class="faq"><h3>How do you calculate customer acquisition cost?</h3><p>Divide total sales and marketing spend for a period by the number of new customers won in the same period.</p></div>
+<div class="faq"><h3>What is a good CAC?</h3><p>There is no universal number. A good CAC is one that is recovered quickly and is at most one third of customer lifetime value (LTV:CAC of 3:1 or better).</p></div>
+<div class="faq"><h3>What is the difference between CAC and CPA?</h3><p>CPA can count any action (a lead, a sign-up, a sale) and usually covers ad spend only. CAC counts new paying customers and often includes all sales and marketing costs.</p></div>
+<div class="faq"><h3>What is CAC payback period?</h3><p>The number of months of gross profit from a customer needed to recover what it cost to acquire them.</p></div>
+<div class="faq"><h3>Should existing customers be included?</h3><p>No. Only count newly acquired customers, otherwise repeat buyers make CAC look artificially low.</p></div>
+<script>
+(function(){
+ var g=function(i){return document.getElementById(i)};
+ function v(id){var x=parseFloat(g(id).value);return isFinite(x)&&x>=0?x:null}
+ function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+ function kp(a){return a.map(function(x){return '<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')}
+ function run(){
+  var a=v('ads')||0,o2=v('other')||0,c=v('cust'),ar=v('arpu'),gm=v('gm'),l=v('ltv'),o='\u2014',s='Enter spend and new customers.',k='';
+  if(c&&(a+o2)>0){var cac=(a+o2)/c;o=usd(cac)+' blended CAC';s=usd(a+o2)+' \u00f7 '+c.toLocaleString('en-US')+' new customers';var arr=[[usd(a/c),'paid CAC (ads only)']];
+   if(ar&&gm){arr.push([(cac/(ar*gm/100)).toFixed(1)+' months','CAC payback period'])}
+   if(l){var r=l/cac;arr.push([r.toFixed(1)+':1','LTV:CAC'+(r<1?' \u2014 unprofitable':r<3?' \u2014 below 3:1':' \u2014 healthy')])}
+   k=kp(arr);if(window.cmaTrack)window.cmaTrack('calculator_complete',{calculator_type:'cac'})}
+  g('out').textContent=o;g('sub').textContent=s;g('kpis').innerHTML=k;
+ }
+ document.querySelectorAll('.calc input').forEach(function(el){el.addEventListener('input',run)});
+ g('reset').addEventListener('click',function(){document.querySelectorAll('.calc input').forEach(function(i){i.value=''});run()});
+ run();
+})();
+</script>
+<h2>Related calculators</h2><div class="cards"><a class="card" href="roas-calculator.html"><b>ROAS Calculator</b><span>return on ad spend</span></a><a class="card" href="break-even-roas-calculator.html"><b>Break-Even ROAS Calculator</b><span>the ROAS you need to profit</span></a><a class="card" href="roi-calculator.html"><b>Marketing ROI Calculator</b><span>net return on marketing</span></a><a class="card" href="ltv-calculator.html"><b>LTV Calculator</b><span>customer lifetime value & LTV:CAC</span></a><a class="card" href="cpm-calculator.html"><b>CPM Calculator</b><span>cost per 1,000 impressions</span></a><a class="card" href="ad-cost-calculator.html"><b>Ad Cost Calculator</b><span>campaign cost from CPM</span></a></div>
+</main>
+<footer class="site"><div class="wrap"><div class="footlinks"><a href="cpm-calculator.html">CPM Calculator</a><a href="ad-cost-calculator.html">Ad Cost Calculator</a><a href="impressions-calculator.html">Impressions Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="tiktok-ad-cost-calculator.html">TikTok Ad Cost Calculator</a><a href="roas-calculator.html">ROAS Calculator</a><a href="break-even-roas-calculator.html">Break-Even ROAS Calculator</a><a href="roi-calculator.html">Marketing ROI Calculator</a><a href="cac-calculator.html">CAC Calculator</a><a href="ltv-calculator.html">LTV Calculator</a><a href="ad-spend-calculator-for-squarespace.html">Ad Budget for Squarespace</a><a href="ad-spend-calculator-for-wordpress.html">Ad Budget for WordPress</a><a href="youtube-rpm-calculator.html">YouTube RPM Calculator</a><a href="youtube-shorts-earnings-calculator.html">YouTube Shorts Earnings</a><a href="ecpm-calculator.html">eCPM Calculator</a><a href="cpm-benchmarks.html">CPM benchmarks</a><a href="cpm-vs-cpc.html">CPM vs CPC</a><a href="embed.html">Free calculator widget</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p style="margin-top:14px">CalcMyAds is a free set of advertising, marketing and creator calculators. Calculations run in your browser and your numbers are never uploaded.</p><p>Results are planning estimates, not financial advice or a performance guarantee.</p></div></footer>
+</body>
+</html>

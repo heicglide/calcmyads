@@ -1,33 +1,4 @@
-const ANALYTICS_ID='G-H9NFYK0LDX';
-const CONSENT_KEY='calcmyads_analytics_consent';
-let analyticsLoaded=false;
-function loadAnalytics(){
- if(analyticsLoaded)return;window[`ga-disable-${ANALYTICS_ID}`]=false;analyticsLoaded=true;
- window.dataLayer=window.dataLayer||[];
- window.gtag=function(){window.dataLayer.push(arguments)};
- window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
- window.gtag('js',new Date());
- window.gtag('config',ANALYTICS_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
- const script=document.createElement('script');script.async=true;script.src=`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`;document.head.appendChild(script);
-}
-function trackEvent(name,parameters={}){if(analyticsLoaded&&window.gtag&&!window[`ga-disable-${ANALYTICS_ID}`])window.gtag('event',name,parameters)}
-function disableAnalytics(){window[`ga-disable-${ANALYTICS_ID}`]=true;document.cookie.split(';').map(value=>value.split('=')[0].trim()).filter(name=>name.startsWith('_ga')).forEach(name=>{document.cookie=`${name}=; Max-Age=0; path=/; SameSite=Lax`;document.cookie=`${name}=; Max-Age=0; path=/; domain=.calcmyads.com; SameSite=Lax`})}
-function readConsent(){try{return localStorage.getItem(CONSENT_KEY)}catch{return null}}
-function saveConsent(value){try{localStorage.setItem(CONSENT_KEY,value)}catch{}}
-function closeConsent(){document.querySelector('.consent-banner')?.remove()}
-function showConsent(){
- closeConsent();
- const banner=document.createElement('section');banner.className='consent-banner';banner.setAttribute('role','dialog');banner.setAttribute('aria-label','Analytics privacy choices');banner.setAttribute('aria-live','polite');
- banner.innerHTML='<div class="consent-copy"><strong>Your privacy choices</strong><p>We use optional Google Analytics to understand site usage. Calculator values stay in your browser and are not sent to Analytics. <a href="privacy.html">Privacy policy</a></p></div><div class="consent-actions"><button class="consent-decline" type="button">Decline analytics</button><button class="consent-accept" type="button">Accept analytics</button></div>';
- document.body.appendChild(banner);
- banner.querySelector('.consent-accept').addEventListener('click',()=>{saveConsent('granted');loadAnalytics();closeConsent()});
- banner.querySelector('.consent-decline').addEventListener('click',()=>{saveConsent('denied');disableAnalytics();closeConsent()});
-}
-function initPrivacy(){
- const choice=readConsent();if(choice==='granted')loadAnalytics();else if(choice!=='denied')showConsent();
- document.addEventListener('click',event=>{if(event.target.closest('.privacy-choices')){event.preventDefault();showConsent()}});
-}
-initPrivacy();
+function trackEvent(name,parameters={}){if(window.cmaTrack)window.cmaTrack(name,parameters)}
 const $=(s,r=document)=>r.querySelector(s);const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const number=v=>{const n=Number(String(v).replace(/,/g,'').trim());return Number.isFinite(n)?n:NaN};
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
