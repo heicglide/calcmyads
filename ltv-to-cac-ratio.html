@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LTV to CAC Ratio: What Is a Good Number and How to Calculate It | CalcMyAds</title>
+<meta name="description" content="Learn how to calculate LTV, CAC and the LTV:CAC ratio with worked examples, why 3:1 is a rule of thumb and not a law, and how CAC payback fits in.">
+<link rel="canonical" href="https://calcmyads.com/ltv-to-cac-ratio.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LTV to CAC Ratio: What Is a Good Number and How to Calculate It">
+<meta property="og:description" content="Learn how to calculate LTV, CAC and the LTV:CAC ratio with worked examples, why 3:1 is a rule of thumb and not a law, and how CAC payback fits in.">
+<meta property="og:url" content="https://calcmyads.com/ltv-to-cac-ratio.html">
+<meta property="og:site_name" content="CalcMyAds">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
+  --brand:#1d4ed8; --brand-dark:#1e40af; --brand-soft:#eff6ff; --good:#047857;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--brand)}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+nav.main a:hover{color:var(--brand)}
+nav.main a[aria-current="page"]{color:var(--brand)}
+main{padding:28px 0 8px}
+.eyebrow{color:var(--brand);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.3;margin:38px 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 14px;color:var(--muted)}
+p.lead{font-size:18px;color:var(--ink)}
+ul,ol{color:var(--muted);padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+a{color:var(--brand)}
+.answer{border-left:3px solid var(--brand);background:var(--brand-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.answer p{margin:0;color:var(--ink)}
+.calc{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:20px;margin:22px 0}
+.calc h2{margin:0 0 4px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.result{margin-top:16px;border:1px solid #bfdbfe;background:#fff;border-radius:10px;padding:14px 16px}
+.result .big{font-size:30px;font-weight:700;color:var(--brand-dark);line-height:1.15;margin:2px 0 4px}
+.result .sub{font-size:13.5px;color:var(--muted);margin:0}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#9ca3af}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:var(--brand-dark)}
+code{background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formula{background:#111827;color:#f9fafb;border-radius:10px;padding:14px 16px;margin:0 0 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums}
+.faq{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+.faq h3{margin:0 0 6px;font-size:16.5px}
+.faq p{margin:0}
+.note{font-size:13.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;display:block}
+.card:hover{border-color:var(--brand);background:var(--brand-soft)}
+.card b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.card span{color:var(--muted);font-size:13.5px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;background:var(--soft)}
+footer.site p{font-size:13.5px;margin:0 0 8px}
+footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
+footer.site a:hover{color:var(--brand)}
+.footlinks{display:flex;gap:14px;flex-wrap:wrap}
+.skip{position:absolute;left:-9999px}
+
+[hidden]{display:none!important}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 8px}
+.hub-grid .card{padding:16px}
+.hub-hero{padding:18px 0 6px}
+.hub-hero h1{font-size:38px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:0 6px 6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font-size:20px;color:var(--ink)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.byline{font-size:13.5px;color:var(--muted);margin:-4px 0 16px}
+textarea.embed-code{width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #d1d5db;border-radius:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmyads.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://calcmyads.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "LTV to CAC Ratio: What Is a Good Number and How to Calculate It", "item": "https://calcmyads.com/ltv-to-cac-ratio.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good LTV to CAC ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Many businesses aim for roughly 3:1 as a rule of thumb, meaning a customer is worth about three times what it cost to acquire them. It is a heuristic, not a law. The right target depends on your margins, cash position and how quickly you earn the money back."}}, {"@type": "Question", "name": "How do you calculate the LTV to CAC ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Divide customer lifetime value by customer acquisition cost. If LTV is $560 and CAC is $150, the ratio is 560 divided by 150, which is about 3.7."}}, {"@type": "Question", "name": "Should LTV use revenue or gross profit?", "acceptedAnswer": {"@type": "Answer", "text": "Use gross profit. Revenue ignores the cost of delivering the product, so a ratio built on revenue looks better than the business really is."}}, {"@type": "Question", "name": "Is a very high LTV to CAC ratio always good?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. A ratio far above your target can mean you are under-investing in growth and could spend more to win customers while still staying profitable."}}, {"@type": "Question", "name": "What is CAC payback period?", "acceptedAnswer": {"@type": "Answer", "text": "It is how many months of gross profit from a customer it takes to cover their acquisition cost. CAC divided by monthly gross profit per customer gives the answer."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LTV to CAC Ratio: What Is a Good Number and How to Calculate It", "description": "Learn how to calculate LTV, CAC and the LTV:CAC ratio with worked examples, why 3:1 is a rule of thumb and not a law, and how CAC payback fits in.", "inLanguage": "en-US", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "mainEntityOfPage": "https://calcmyads.com/ltv-to-cac-ratio.html", "author": {"@type": "Organization", "name": "CalcMyAds"}, "publisher": {"@type": "Organization", "name": "CalcMyAds"}}</script>
+<script src="analytics.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/">Calc<span>MyAds</span></a><nav class="main" aria-label="Main"><a href="cpm-calculator.html">CPM</a><a href="cpc-calculator.html">CPC</a><a href="roas-calculator.html">ROAS</a><a href="roi-calculator.html">ROI</a><a href="youtube-rpm-calculator.html">YouTube RPM</a><a href="cpm-benchmarks.html">Benchmarks</a><a href="/">All calculators</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">Guide</p>
+<h1>LTV to CAC ratio: what is a good number?</h1>
+<p class="byline">By the CalcMyAds team · Updated December 10, 2026</p>
+<p class="lead">The LTV to CAC ratio compares what a customer is worth with what it cost to win them. Many businesses aim for about 3 to 1, but the right number depends on your margins and how long you can wait to get paid back.</p>
+<div class="answer"><p><b>Quick answer:</b> <code>LTV:CAC = customer lifetime value &divide; customer acquisition cost</code>. Use gross profit, not revenue, when you work out LTV. A ratio of about 3:1 is a common rule of thumb; below 1:1 you lose money on every customer.</p></div>
+
+<h2>The two numbers you need</h2>
+<p><b>CAC (customer acquisition cost)</b> is what you spend to win a new customer. Add up the sales and marketing cost for a period and divide by the number of new customers in that period. If you spent $30,000 and won 200 customers, CAC is $150. You can run yours through the <a href="cac-calculator.html">CAC calculator</a>.</p>
+<p><b>LTV (customer lifetime value)</b> is the gross profit you expect from a customer over their whole relationship with you. For a subscription, a simple version is:</p>
+<div class="formula">LTV = monthly revenue per customer &times; gross margin &divide; monthly churn rate</div>
+<p>The churn rate is the share of customers who cancel each month. A 5% monthly churn means customers stay about 20 months on average (1 &divide; 0.05). The <a href="ltv-calculator.html">LTV calculator</a> does the arithmetic for you.</p>
+
+<h2>Worked example: a subscription</h2>
+<ul><li>Customers pay $40 a month.</li><li>Gross margin is 70%, so each customer produces $28 of gross profit a month.</li><li>Monthly churn is 5%.</li></ul>
+<p>LTV = $40 &times; 0.70 &divide; 0.05 = <b>$560</b>. With a CAC of $150, the ratio is 560 &divide; 150 = <b>3.7 to 1</b>. That sits above the usual 3:1 rule of thumb.</p>
+
+<h2>Worked example: an online store</h2>
+<p>A store sells at a $60 average order value with a 50% gross margin, and the typical customer orders 2.5 times. Gross profit per customer is $60 &times; 0.50 &times; 2.5 = <b>$75</b>. If it costs $40 to win each customer, the ratio is 75 &divide; 40 = <b>1.9 to 1</b>. The business is profitable on paper but thin, and it has little room for returns, support costs or overhead.</p>
+
+<h2>CAC payback: the other half of the story</h2>
+<p>A healthy ratio can still strain your cash if it takes years to earn the money back. Payback tells you how long that takes:</p>
+<div class="formula">CAC payback (months) = CAC &divide; monthly gross profit per customer</div>
+<p>In the subscription example, $150 &divide; $28 = about 5.4 months. After that, each customer is contributing profit. Shorter payback means you can reinvest faster, which matters if you are funding growth from revenue.</p>
+
+<h2>How to read your ratio</h2>
+<div class="tw"><table><thead><tr><th>Ratio</th><th>What it usually means</th></tr></thead><tbody>
+<tr><td>Below 1:1</td><td>You lose money on each customer. Fix pricing, churn or acquisition cost before spending more.</td></tr>
+<tr><td>1:1 to 3:1</td><td>Possibly profitable, but thin. Check payback, and look at margin and retention.</td></tr>
+<tr><td>About 3:1</td><td>A common target and a sign the model works, if payback is acceptable.</td></tr>
+<tr><td>Far above 3:1</td><td>Strong, but it may mean you could spend more on acquisition and grow faster.</td></tr></tbody></table></div>
+<p>These bands are a way to start the conversation, not a pass mark. A business with high margins and fast payback can accept a lower ratio than one with slim margins and long payback.</p>
+
+<h2>Common mistakes</h2>
+<ul><li><b>Using revenue instead of gross profit.</b> It overstates LTV by the whole cost of delivering the product.</li><li><b>Leaving out costs from CAC.</b> Include salaries, tools and agency fees tied to acquisition, not just ad spend.</li><li><b>Using the wrong time window.</b> Customers won this quarter may not have shown their full behaviour yet, so early LTV figures are estimates.</li><li><b>Averaging everything together.</b> Channels can differ a lot. Calculate the ratio per channel where you can.</li></ul>
+<p>If you pay for traffic directly, pair this with your <a href="break-even-roas-calculator.html">break-even ROAS</a>, since first-order profit and lifetime profit answer different questions.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a good LTV to CAC ratio?</h3><p>Many businesses aim for roughly 3:1 as a rule of thumb, meaning a customer is worth about three times what it cost to acquire them. It is a heuristic, not a law. The right target depends on your margins, cash position and how quickly you earn the money back.</p><h3>How do you calculate the LTV to CAC ratio?</h3><p>Divide customer lifetime value by customer acquisition cost. If LTV is $560 and CAC is $150, the ratio is 560 divided by 150, which is about 3.7.</p><h3>Should LTV use revenue or gross profit?</h3><p>Use gross profit. Revenue ignores the cost of delivering the product, so a ratio built on revenue looks better than the business really is.</p><h3>Is a very high LTV to CAC ratio always good?</h3><p>Not necessarily. A ratio far above your target can mean you are under-investing in growth and could spend more to win customers while still staying profitable.</p><h3>What is CAC payback period?</h3><p>It is how many months of gross profit from a customer it takes to cover their acquisition cost. CAC divided by monthly gross profit per customer gives the answer.</p>
+<p>More tools: <a href="what-is-a-good-roas.html">what is a good ROAS</a>, <a href="marketing-roi-calculator.html">marketing ROI calculator</a> and <a href="guides.html">all calculators and guides</a>.</p>
+<p style="color:#6b7280;font-size:14px">These figures are planning estimates, not financial advice or a guarantee of results.</p>
+</main>
+<footer class="site"><div class="wrap"><div class="footlinks"><a href="cpm-calculator.html">CPM Calculator</a><a href="ad-cost-calculator.html">Ad Cost Calculator</a><a href="impressions-calculator.html">Impressions Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="tiktok-ad-cost-calculator.html">TikTok Ad Cost Calculator</a><a href="roas-calculator.html">ROAS Calculator</a><a href="break-even-roas-calculator.html">Break-Even ROAS Calculator</a><a href="roi-calculator.html">Marketing ROI Calculator</a><a href="cac-calculator.html">CAC Calculator</a><a href="ltv-calculator.html">LTV Calculator</a><a href="ad-spend-calculator-for-squarespace.html">Ad Budget for Squarespace</a><a href="ad-spend-calculator-for-wordpress.html">Ad Budget for WordPress</a><a href="youtube-rpm-calculator.html">YouTube RPM Calculator</a><a href="youtube-shorts-earnings-calculator.html">YouTube Shorts Earnings</a><a href="ecpm-calculator.html">eCPM Calculator</a><a href="cpm-benchmarks.html">CPM benchmarks</a><a href="cpm-vs-cpc.html">CPM vs CPC</a><a href="embed.html">Free calculator widget</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p style="margin-top:14px">CalcMyAds is a free set of advertising, marketing and creator calculators. Calculations run in your browser and your numbers are never uploaded.</p><p>Results are planning estimates, not financial advice or a performance guarantee.</p></div></footer>
+</body>
+</html>
