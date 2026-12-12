@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Calculate CPA (Cost Per Acquisition) and Set a Target CPA | CalcMyAds</title>
+<meta name="description" content="CPA is ad spend divided by conversions. See the formula, worked examples, how to find the most you can afford to pay per sale, and how CPA links to ROAS and CAC.">
+<link rel="canonical" href="https://calcmyads.com/how-to-calculate-cpa.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Calculate CPA (Cost Per Acquisition) and Set a Target CPA">
+<meta property="og:description" content="CPA is ad spend divided by conversions. See the formula, worked examples, how to find the most you can afford to pay per sale, and how CPA links to ROAS and CAC.">
+<meta property="og:url" content="https://calcmyads.com/how-to-calculate-cpa.html">
+<meta property="og:site_name" content="CalcMyAds">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#ffffff; --soft:#f9fafb;
+  --brand:#1d4ed8; --brand-dark:#1e40af; --brand-soft:#eff6ff; --good:#047857;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--brand)}
+nav.main{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+nav.main a:hover{color:var(--brand)}
+nav.main a[aria-current="page"]{color:var(--brand)}
+main{padding:28px 0 8px}
+.eyebrow{color:var(--brand);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.3;margin:38px 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 14px;color:var(--muted)}
+p.lead{font-size:18px;color:var(--ink)}
+ul,ol{color:var(--muted);padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+a{color:var(--brand)}
+.answer{border-left:3px solid var(--brand);background:var(--brand-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.answer p{margin:0;color:var(--ink)}
+.calc{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:20px;margin:22px 0}
+.calc h2{margin:0 0 4px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.result{margin-top:16px;border:1px solid #bfdbfe;background:#fff;border-radius:10px;padding:14px 16px}
+.result .big{font-size:30px;font-weight:700;color:var(--brand-dark);line-height:1.15;margin:2px 0 4px}
+.result .sub{font-size:13.5px;color:var(--muted);margin:0}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#9ca3af}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:var(--brand-dark)}
+code{background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formula{background:#111827;color:#f9fafb;border-radius:10px;padding:14px 16px;margin:0 0 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums}
+.faq{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+.faq h3{margin:0 0 6px;font-size:16.5px}
+.faq p{margin:0}
+.note{font-size:13.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;display:block}
+.card:hover{border-color:var(--brand);background:var(--brand-soft)}
+.card b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.card span{color:var(--muted);font-size:13.5px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 40px;background:var(--soft)}
+footer.site p{font-size:13.5px;margin:0 0 8px}
+footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
+footer.site a:hover{color:var(--brand)}
+.footlinks{display:flex;gap:14px;flex-wrap:wrap}
+.skip{position:absolute;left:-9999px}
+
+[hidden]{display:none!important}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0 8px}
+.hub-grid .card{padding:16px}
+.hub-hero{padding:18px 0 6px}
+.hub-hero h1{font-size:38px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:0 6px 6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font-size:20px;color:var(--ink)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.byline{font-size:13.5px;color:var(--muted);margin:-4px 0 16px}
+textarea.embed-code{width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #d1d5db;border-radius:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmyads.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://calcmyads.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "How to Calculate CPA (Cost Per Acquisition) and Set a Target CPA", "item": "https://calcmyads.com/how-to-calculate-cpa.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does CPA mean in advertising?", "acceptedAnswer": {"@type": "Answer", "text": "CPA stands for cost per acquisition, sometimes called cost per action. It is the amount you spend on ads for each conversion, where a conversion is whatever you chose to count: a sale, a lead or a signup."}}, {"@type": "Question", "name": "How do you calculate CPA?", "acceptedAnswer": {"@type": "Answer", "text": "Divide total ad spend by the number of conversions. If you spent $2,400 and got 60 purchases, CPA is 2,400 divided by 60, which is $40."}}, {"@type": "Question", "name": "What is a good CPA?", "acceptedAnswer": {"@type": "Answer", "text": "There is no universal number. A good CPA is one below the most you can afford to pay, which is the gross profit you earn on a conversion. Compare your CPA with your own break-even CPA, not with another industry's average."}}, {"@type": "Question", "name": "What is the difference between CPA and CAC?", "acceptedAnswer": {"@type": "Answer", "text": "CPA is the cost of one tracked conversion from ad spend. CAC is the full cost of winning a new customer, usually including sales and marketing salaries and tools. A conversion is not always a new customer, so the two can differ."}}, {"@type": "Question", "name": "How are CPA and ROAS related?", "acceptedAnswer": {"@type": "Answer", "text": "They describe the same result from opposite sides. ROAS is revenue divided by ad spend, and CPA is spend divided by conversions. If every conversion is worth the same revenue, ROAS equals order value divided by CPA."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Calculate CPA (Cost Per Acquisition) and Set a Target CPA", "description": "CPA is ad spend divided by conversions. See the formula, worked examples, how to find the most you can afford to pay per sale, and how CPA links to ROAS and CAC.", "inLanguage": "en-US", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://calcmyads.com/how-to-calculate-cpa.html", "author": {"@type": "Organization", "name": "CalcMyAds"}, "publisher": {"@type": "Organization", "name": "CalcMyAds"}}</script>
+<script src="analytics.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/">Calc<span>MyAds</span></a><nav class="main" aria-label="Main"><a href="cpm-calculator.html">CPM</a><a href="cpc-calculator.html">CPC</a><a href="roas-calculator.html">ROAS</a><a href="roi-calculator.html">ROI</a><a href="youtube-rpm-calculator.html">YouTube RPM</a><a href="cpm-benchmarks.html">Benchmarks</a><a href="/">All calculators</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">Guide</p>
+<h1>How to calculate CPA (cost per acquisition)</h1>
+<p class="byline">By the CalcMyAds team · Updated December 12, 2026</p>
+<p class="lead">CPA tells you what each sale, lead or signup cost you in ad spend. The formula is simple. The useful part is knowing the most you can afford to pay, because that is the number your CPA has to beat.</p>
+<div class="answer"><p><b>Quick answer:</b> <code>CPA = total ad spend &divide; number of conversions</code>. Spend $2,400 and get 60 purchases, and your CPA is $40. Whether $40 is good depends on how much gross profit one purchase earns you.</p></div>
+
+<h2>What counts as an acquisition</h2>
+<p>You decide. For a store it is usually a purchase. For a service business it might be a booked call or a form submission. For an app it could be an install or a trial start. Pick one event, count it the same way every time, and make sure your ad platform and your own records agree on the total. If you mix definitions, the number stops meaning anything.</p>
+
+<h2>The basic calculation</h2>
+<div class="formula">CPA = ad spend &divide; conversions</div>
+<p>Use the same date range for both numbers. A campaign that spent $2,400 last month and produced 60 purchases has a CPA of $2,400 &divide; 60 = <b>$40</b>.</p>
+<p>You can also build CPA from the numbers that drive it:</p>
+<div class="formula">CPA = CPC &divide; conversion rate</div>
+<p>If clicks cost $1.20 and 3% of visitors buy, CPA is $1.20 &divide; 0.03 = <b>$40</b>. This is the same campaign seen from the click side: $2,400 at $1.20 a click is 2,000 clicks, and 3% of 2,000 is 60 purchases. It also shows the two levers. Cheaper clicks lower CPA, and so does a landing page that converts better. Work out your click cost with the <a href="cpc-calculator.html">CPC calculator</a>.</p>
+
+<h2>The number that matters: break-even CPA</h2>
+<p>A CPA on its own does not say whether your ads work. Compare it with the gross profit you make on one conversion, which is the most you can spend and still not lose money on that sale.</p>
+<div class="formula">Break-even CPA = average order value &times; gross margin</div>
+<p>Say the average order is $80 and your gross margin is 45%. Each order produces $80 &times; 0.45 = <b>$36</b> of gross profit. That is your break-even CPA. At a CPA of $40 you lose $4 on every first order. At $26 you keep $10.</p>
+<table><thead><tr><th>Your CPA</th><th>Gross profit per order</th><th>Result per order</th></tr></thead><tbody>
+<tr><td class="num">$40</td><td class="num">$36</td><td class="num">&minus;$4</td></tr>
+<tr><td class="num">$36</td><td class="num">$36</td><td class="num">$0 (break-even)</td></tr>
+<tr><td class="num">$26</td><td class="num">$36</td><td class="num">+$10</td></tr>
+</tbody></table>
+<p>Gross profit still has to cover your overhead, returns and support, so break-even on first orders is a floor, not a goal. Many businesses set a target CPA below it.</p>
+
+<h2>How CPA connects to ROAS</h2>
+<p>ROAS and CPA are two views of the same result. ROAS is revenue divided by ad spend. With the $80 order and the $36 break-even CPA above, break-even ROAS is $80 &divide; $36 = <b>2.22</b>, which matches 1 &divide; 0.45. The <a href="break-even-roas-calculator.html">break-even ROAS calculator</a> gives you that figure from your margin, and our guide to <a href="what-is-a-good-roas.html">what a good ROAS is</a> explains how to read it.</p>
+<p>Use CPA when each conversion is worth about the same, such as a lead or a single-product sale. Use ROAS when order values vary a lot.</p>
+
+<h2>CPA is not the same as CAC</h2>
+<p>CPA counts the ad spend behind one tracked conversion. <a href="cac-calculator.html">CAC</a> is the fuller cost of winning a new customer, which usually adds salaries, tools and agency fees. A conversion can also be a repeat purchase, which is not a new customer at all. If you want to know whether a customer is worth acquiring over time, move on to the <a href="ltv-to-cac-ratio.html">LTV to CAC ratio</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul><li><b>Judging CPA against someone else's average.</b> Margins differ widely, so another business's CPA tells you little about yours.</li><li><b>Ignoring repeat purchases.</b> If customers buy again, a first-order loss can still be a good deal. Check LTV before you cut a campaign.</li><li><b>Counting different things.</b> Platform-reported conversions and your own sales records rarely match exactly. Decide which one you trust and stay consistent.</li><li><b>Reading tiny samples.</b> Five conversions can swing CPA wildly. Wait for enough volume before you act on it.</li></ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What does CPA mean in advertising?</h3><p>CPA stands for cost per acquisition, sometimes called cost per action. It is the amount you spend on ads for each conversion, where a conversion is whatever you chose to count: a sale, a lead or a signup.</p><h3>How do you calculate CPA?</h3><p>Divide total ad spend by the number of conversions. If you spent $2,400 and got 60 purchases, CPA is 2,400 divided by 60, which is $40.</p><h3>What is a good CPA?</h3><p>There is no universal number. A good CPA is one below the most you can afford to pay, which is the gross profit you earn on a conversion. Compare your CPA with your own break-even CPA, not with another industry's average.</p><h3>What is the difference between CPA and CAC?</h3><p>CPA is the cost of one tracked conversion from ad spend. CAC is the full cost of winning a new customer, usually including sales and marketing salaries and tools. A conversion is not always a new customer, so the two can differ.</p><h3>How are CPA and ROAS related?</h3><p>They describe the same result from opposite sides. ROAS is revenue divided by ad spend, and CPA is spend divided by conversions. If every conversion is worth the same revenue, ROAS equals order value divided by CPA.</p>
+<p>More tools: <a href="roas-calculator.html">ROAS calculator</a>, <a href="marketing-roi-calculator.html">marketing ROI calculator</a>, <a href="cpm-vs-cpc.html">CPM vs CPC</a> and <a href="guides.html">all calculators and guides</a>.</p>
+<p style="color:#6b7280;font-size:14px">These figures are planning estimates, not financial advice or a guarantee of results.</p>
+</main>
+<footer class="site"><div class="wrap"><div class="footlinks"><a href="cpm-calculator.html">CPM Calculator</a><a href="ad-cost-calculator.html">Ad Cost Calculator</a><a href="impressions-calculator.html">Impressions Calculator</a><a href="cpc-calculator.html">CPC Calculator</a><a href="ctr-calculator.html">CTR Calculator</a><a href="tiktok-ad-cost-calculator.html">TikTok Ad Cost Calculator</a><a href="roas-calculator.html">ROAS Calculator</a><a href="break-even-roas-calculator.html">Break-Even ROAS Calculator</a><a href="roi-calculator.html">Marketing ROI Calculator</a><a href="cac-calculator.html">CAC Calculator</a><a href="ltv-calculator.html">LTV Calculator</a><a href="ad-spend-calculator-for-squarespace.html">Ad Budget for Squarespace</a><a href="ad-spend-calculator-for-wordpress.html">Ad Budget for WordPress</a><a href="youtube-rpm-calculator.html">YouTube RPM Calculator</a><a href="youtube-shorts-earnings-calculator.html">YouTube Shorts Earnings</a><a href="ecpm-calculator.html">eCPM Calculator</a><a href="cpm-benchmarks.html">CPM benchmarks</a><a href="cpm-vs-cpc.html">CPM vs CPC</a><a href="embed.html">Free calculator widget</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p style="margin-top:14px">CalcMyAds is a free set of advertising, marketing and creator calculators. Calculations run in your browser and your numbers are never uploaded.</p><p>Results are planning estimates, not financial advice or a performance guarantee.</p></div></footer>
+</body>
+</html>
